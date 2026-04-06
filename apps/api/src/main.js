@@ -74,6 +74,6 @@ if (!process.env.VERCEL) {
 }
 
 // Export indispensable pour Vercel (Transformer Express en Fonction Serverless)
-export default app;
+
 
 export default app;
