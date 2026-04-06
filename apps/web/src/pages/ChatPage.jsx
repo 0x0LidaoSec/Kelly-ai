@@ -153,9 +153,16 @@ const ChatPage = () => {
         {/* Messages Container */}
         <div className="flex-1 bg-chat rounded-2xl border border-primary/10 p-4 sm:p-6 overflow-y-auto flex flex-col gap-6 shadow-2xl min-h-[400px]">
           {messages.length === 0 && (
-            <div className="flex-1 flex flex-col items-center justify-center text-center opacity-50">
+            <div className="flex-1 flex flex-col items-center justify-center text-center opacity-80 px-4">
               <Sparkles className="w-12 h-12 text-primary mb-4" />
-              <p className="text-lg text-primary font-['Rajdhani'] tracking-wider">PRÊT À DOMINER ? POSE TA QUESTION.</p>
+              <div className="space-y-3 max-w-lg font-['Rajdhani']">
+                <p className="text-xl sm:text-2xl text-primary font-bold tracking-wider leading-relaxed">
+                  Pose-moi toutes sortes de questions sur le gaming, je réponds à tout !
+                </p>
+                <p className="text-base sm:text-lg text-primary/80 tracking-wide font-medium">
+                  Besoin d'un script pour une vidéo ? Je suis là, n'hésite pas.
+                </p>
+              </div>
             </div>
           )}
 

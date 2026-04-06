@@ -294,8 +294,14 @@ export default function KellyAIChat() {
                         className="h-full flex flex-col items-center justify-center text-muted-foreground text-center space-y-4"
                       >
                         <Sparkles className="w-12 h-12 text-secondary/50" />
-                        <p className="text-lg">Pose ta première question à Kelly AI! 🎮</p>
-                        <p className="text-sm">N'oublie pas de choisir ton jeu et ta plateforme !</p>
+                        <div className="space-y-2">
+                          <p className="text-lg font-medium text-foreground">
+                            Pose-moi toutes sortes de questions sur le gaming, je réponds à tout !
+                          </p>
+                          <p className="text-base text-muted-foreground">
+                            Besoin d'un script pour une vidéo ? Je suis là, n'hésite pas.
+                          </p>
+                        </div>
                       </motion.div>
                     ) : (
                       messages.map((msg, idx) => (
@@ -347,7 +353,7 @@ export default function KellyAIChat() {
                       if (!loading) handleSend();
                     }
                   }}
-                  placeholder="Pose ta question à Kelly AI (ex: Meilleure sensi pour les headshots ?)..."
+                  placeholder="Pose ta question Ã  Kelly AI..."
                   className="bg-background/40 border-secondary/30 text-foreground resize-none flex-1 min-h-[60px]"
                   rows={2}
                 />
