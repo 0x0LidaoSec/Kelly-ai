@@ -2,12 +2,12 @@ import express from 'express';
 import logger from '../utils/logger.js';
 import { getOpenAI } from '../utils/openai.js';
 import { getGemini } from '../utils/gemini.js';
-import { KELLY_AI_SYSTEM_PROMPT } from '../utils/kelly-ai-config.js';
+import { KELLY_AI_SYSTEM_PROMPT, YOUTUBE_SCRIPT_PROMPT } from '../utils/kelly-ai-config.js';
 
 const router = express.Router();
 
 router.post('/', async (req, res) => {
-	const { message, platform, game, style, level, provider = 'gemini' } = req.body;
+	const { message, platform, game, style, level, provider = 'gemini', aimode = 'coach' } = req.body;
 
 	if (!message || typeof message !== 'string' || message.trim() === '') {
 		return res.status(400).json({ error: 'Missing or invalid message parameter' });
@@ -20,12 +20,15 @@ router.post('/', async (req, res) => {
 	const controller = new AbortController();
 	const timeoutId = setTimeout(() => controller.abort(), 30000);
 
+	const systemPrompt = aimode === 'youtube' ? YOUTUBE_SCRIPT_PROMPT : KELLY_AI_SYSTEM_PROMPT;
+
 	// Construire le contexte utilisateur
 	const userContext = `
 Platform: ${platform}
 Game: ${game}
 Style: ${style || 'Non spécifié'}
 Level: ${level || 'Non spécifié'}
+Mode: ${aimode === 'youtube' ? 'Création Vidéo YouTube' : 'Assistant Gaming'}
 
 Question: ${message.trim()}
 	`.trim();
@@ -36,6 +39,7 @@ Question: ${message.trim()}
 		game,
 		style,
 		level,
+		aimode,
 		message: message.trim(),
 	});
 
@@ -52,7 +56,7 @@ Question: ${message.trim()}
 				messages: [
 					{
 						role: 'system',
-						content: KELLY_AI_SYSTEM_PROMPT,
+						content: systemPrompt,
 					},
 					{
 						role: 'user',
@@ -66,14 +70,14 @@ Question: ${message.trim()}
 			reply = response.choices[0].message.content || '';
 
 			logger.info('OpenAI Response Success', {
-				tokens: response.usage.total_tokens,
+				tokens: response.usage?.total_tokens || 0,
 			});
 		} else {
 			// Utiliser Google Gemini (par défaut)
 			const genai = getGemini();
 			const model = genai.getGenerativeModel({ model: 'gemini-3.1-pro-preview' });
 
-			const fullPrompt = `${KELLY_AI_SYSTEM_PROMPT}\n\n${userContext}`;
+			const fullPrompt = `${systemPrompt}\n\n${userContext}`;
 			
 			const result = await model.generateContent(fullPrompt);
 			const responseData = result.response;

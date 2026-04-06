@@ -26,6 +26,7 @@ export default function KellyAIChat() {
   const [game, setGame] = useState(null);
   const [style, setStyle] = useState('⚖️ Balanced');
   const [level, setLevel] = useState('📈 Intermédiaire');
+  const [aimode, setAimode] = useState('coach'); // 'coach' ou 'youtube'
   const [provider, setProvider] = useState('openai'); // Toujours utiliser OpenRouter
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
@@ -83,6 +84,7 @@ export default function KellyAIChat() {
         game,
         style: style.split(' ')[1],
         level: level.split(' ')[1],
+        aimode,
         provider,
       });
       
@@ -191,43 +193,78 @@ export default function KellyAIChat() {
                   <PlatformSelector selected={platform} onSelect={setPlatform} />
                   <GameSelector platform={platform} selected={game} onSelect={setGame} />
 
-                  {/* Style */}
+                  {/* Mode IA */}
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold text-secondary uppercase tracking-wider">
-                      Style
+                    <label className="text-xs font-semibold text-secondary uppercase tracking-wider flex items-center gap-1">
+                      Mode IA
+                      <Sparkles className="w-3 h-3 text-secondary" />
                     </label>
-                    <Select value={style} onValueChange={setStyle}>
+                    <Select value={aimode} onValueChange={setAimode}>
                       <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="bg-background/90 border-secondary/30">
-                        {GAME_STYLES.map((s) => (
-                          <SelectItem key={s} value={s}>
-                            {s}
-                          </SelectItem>
-                        ))}
+                        <SelectItem value="coach">🎮 Coach & Sensibilité</SelectItem>
+                        <SelectItem value="youtube">🎬 Script Vidéo YouTube</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
 
-                  {/* Level */}
-                  <div className="space-y-2">
-                    <label className="text-xs font-semibold text-secondary uppercase tracking-wider">
-                      Niveau
-                    </label>
-                    <Select value={level} onValueChange={setLevel}>
-                      <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent className="bg-background/90 border-secondary/30">
-                        {PLAYER_LEVELS.map((l) => (
-                          <SelectItem key={l} value={l}>
-                            {l}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
+                  {/* Style (cáché si YouTube) */}
+                  {aimode === 'coach' && (
+                    <div className="space-y-2">
+                      <label className="text-xs font-semibold text-secondary uppercase tracking-wider">
+                        Style
+                      </label>
+                      <Select value={style} onValueChange={setStyle}>
+                        <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-background/90 border-secondary/30">
+                          {GAME_STYLES.map((s) => (
+                            <SelectItem key={s} value={s}>
+                              {s}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
+
+                  {/* Level (caché si YouTube) */}
+                  {aimode === 'coach' && (
+                    <div className="space-y-2">
+                      <label className="text-xs font-semibold text-secondary uppercase tracking-wider">
+                        Niveau
+                      </label>
+                      <Select value={level} onValueChange={setLevel}>
+                        <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-background/90 border-secondary/30">
+                          {PLAYER_LEVELS.map((l) => (
+                            <SelectItem key={l} value={l}>
+                              {l}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
+
+                  {/* Bouton pour générer direct (YouTube mode only) */}
+                  {aimode === 'youtube' && game && (
+                    <Button
+                      onClick={async () => {
+                        const q = `Donne moi 3 à 5 idées de vidéos YouTube hyper virales pour \${game}, puis écris un script complet pour l'une d'entre elles.`;
+                        setInput(q);
+                      }}
+                      className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white shadow-lg shadow-red-500/20"
+                      size="sm"
+                    >
+                      🎬 Générer Idées YouTube
+                    </Button>
+                  )}
 
                   {/* Clear History */}
                   {messages.length > 0 && (
