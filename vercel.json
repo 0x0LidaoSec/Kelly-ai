@@ -1,12 +1,26 @@
-﻿{
-  "rewrites": [
+{
+  "framework": null,
+  "builds": [
     {
-      "source": "/api/(.*)",
-      "destination": "/apps/api/src/main.js"
+      "src": "apps/web/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
     },
     {
-      "source": "/(.*)",
-      "destination": "/apps/web"
+      "src": "apps/api/src/main.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/apps/api/src/main.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/apps/web/index.html"
     }
   ]
 }
