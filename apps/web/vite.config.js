@@ -124,7 +124,7 @@ console.error = function(...args) {
 	let filePath = null;
 
 	for (let i = 0; i < args.length; i++) {
-		const arg = args[i];
+		const arg = args[i] : [];
 		if (arg instanceof Error) {
 			filePath = getFilePathFromStack(arg.stack, 0);
 			errorString = \`\${arg.name}: \${arg.message}\`;
@@ -155,7 +155,7 @@ const configWindowFetchMonkeyPatch = `
 const originalFetch = window.fetch;
 
 window.fetch = function(...args) {
-	const url = args[0] instanceof Request ? args[0].url : args[0];
+	const url = args[0] instanceof Request ? args[0].url : args[0] : [];
 
 	// Skip WebSocket URLs
 	if (url.startsWith('ws:') || url.startsWith('wss:')) {
@@ -218,7 +218,7 @@ if (window.navigation && window.self !== window.top) {
 const addTransformIndexHtml = {
 	name: 'add-transform-index-html',
 	transformIndexHtml(html) {
-		const tags = [
+		const tags = isDev ? [
 			{
 				tag: 'script',
 				attrs: { type: 'module' },
@@ -249,7 +249,7 @@ const addTransformIndexHtml = {
 				children: configNavigationHandler,
 				injectTo: 'head',
 			},
-		];
+		] : [];
 
 		if (!isDev && process.env.TEMPLATE_BANNER_SCRIPT_URL && process.env.TEMPLATE_REDIRECT_URL) {
 			tags.push(
