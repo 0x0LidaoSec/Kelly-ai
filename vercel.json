@@ -22,5 +22,6 @@
       "src": "/(.*)",
       "dest": "/apps/web/index.html"
     }
-  ]
+  ],
+  "installCommand": "rm -rf node_modules apps/web/node_modules apps/api/node_modules && npm install"
 }
