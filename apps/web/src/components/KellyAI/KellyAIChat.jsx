@@ -88,10 +88,13 @@ export default function KellyAIChat() {
         provider,
       });
       
-      setMessages((prev) => [
-        ...prev,
-        { role: 'assistant', content: data.reply },
-      ]);
+      setMessages((prev) => {
+  const newMsgs = [...prev, { role: 'assistant', content: data.reply }];
+  if (prev.filter(m => m.role === 'user').length === 3) {
+    newMsgs.push({ role: 'assistant', content: "💡 **Sponsors : Petite pause promo ! Tu veux dominer encore plus ?**\n\nTu peux acheter des **diamants Free Fire, abonnements et cartes de jeu à petit prix** et sans carte bancaire sur notre boutique officielle.\n\n✅ Paiement 100% sécurisé via Mobile Money\n⚡ Livraison en moins de 5 minutes\n\n👉 **Rends-toi sur [Kellyyt.com](https://kellyyt.com/) pour faire le plein !**" });
+  }
+  return newMsgs;
+});
     } catch (error) {
       console.error('Error:', error);
       setMessages((prev) => [
