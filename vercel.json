@@ -18,10 +18,17 @@
       "src": "/api/(.*)",
       "dest": "/apps/api/src/main.js"
     },
-    { "handle": "filesystem" },
+    {
+      "src": "/assets/(.*)",
+      "dest": "/apps/web/dist/assets/$1"
+    },
+    {
+      "src": "/(manifest\\.json|service-worker\\.js|robots\\.txt|favicon\\.ico|.*\\.png|.*\\.svg)",
+      "dest": "/apps/web/dist/$1"
+    },
     {
       "src": "/(.*)",
-      "dest": "/index.html"
+      "dest": "/apps/web/dist/index.html"
     }
   ]
 }
