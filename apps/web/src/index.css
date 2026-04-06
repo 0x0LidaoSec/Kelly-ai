@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 232 59% 10%; /* #0a0e27 - Dark Navy */
+    --foreground: 0 0% 100%; /* #ffffff */
+    --card: 232 59% 12%;
+    --card-foreground: 0 0% 100%;
+    --popover: 232 59% 12%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 191 100% 50%; /* #00d4ff - Neon Blue */
+    --primary-foreground: 232 59% 10%;
+    --secondary: 345 100% 50%; /* #ff0040 - Vibrant Red */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 232 30% 20%;
+    --muted-foreground: 232 20% 70%;
+    --accent: 191 100% 50%;
+    --accent-foreground: 232 59% 10%;
+    --destructive: 345 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 191 100% 50%;
+    --input: 232 59% 15%;
+    --ring: 191 100% 50%;
+    --radius: 0.75rem;
+    
+    /* Custom Chat Tokens */
+    --chat-bg: 232 59% 8%;
+    --user-chat-bg: 0 68% 10%; /* #2a0808 - Dark Red */
+    --ai-chat-bg: 232 59% 12%; /* Slightly lighter navy for AI bubbles */
+  }
+
+  .dark {
+    --background: 232 59% 10%;
+    --foreground: 0 0% 100%;
+    --card: 232 59% 12%;
+    --card-foreground: 0 0% 100%;
+    --popover: 232 59% 12%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 191 100% 50%;
+    --primary-foreground: 232 59% 10%;
+    --secondary: 345 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 232 30% 20%;
+    --muted-foreground: 232 20% 70%;
+    --accent: 191 100% 50%;
+    --accent-foreground: 232 59% 10%;
+    --destructive: 345 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 191 100% 50%;
+    --input: 232 59% 15%;
+    --ring: 191 100% 50%;
+  }
+
+  * {
+    border-color: hsl(var(--border) / 0.2);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Poppins', sans-serif;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Rajdhani', sans-serif;
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .bg-chat {
+    background-color: hsl(var(--chat-bg));
+  }
+
+  .bg-user-chat {
+    background-color: hsl(var(--user-chat-bg));
+  }
+
+  .bg-ai-chat {
+    background-color: hsl(var(--ai-chat-bg));
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 15px hsl(var(--primary) / 0.4), 0 0 30px hsl(var(--primary) / 0.2);
+  }
+
+  .glow-blue-text {
+    text-shadow: 0 0 15px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.3);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 15px hsl(var(--secondary) / 0.4), 0 0 30px hsl(var(--secondary) / 0.2);
+  }
+
+  .glow-red-text {
+    text-shadow: 0 0 15px hsl(var(--secondary) / 0.6), 0 0 30px hsl(var(--secondary) / 0.3);
+  }
+
+  .border-glow-blue {
+    border: 1px solid hsl(var(--primary) / 0.4);
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.2), inset 0 0 10px hsl(var(--primary) / 0.1);
+  }
+
+  .border-glow-red {
+    border: 1px solid hsl(var(--secondary) / 0.6);
+    box-shadow: 0 0 12px hsl(var(--secondary) / 0.4), inset 0 0 8px hsl(var(--secondary) / 0.2);
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .typing-dot {
+    animation: typingDot 1.4s infinite ease-in-out both;
+  }
+
+  .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+  .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+  .typing-dot:nth-child(3) { animation-delay: 0s; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    opacity: 1; 
+    filter: drop-shadow(0 0 8px hsl(var(--secondary) / 0.8)); 
+  }
+  50% { 
+    opacity: 0.6; 
+    filter: drop-shadow(0 0 2px hsl(var(--secondary) / 0.3)); 
+  }
+}
+
+@keyframes typingDot {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+  40% { transform: scale(1); opacity: 1; }
+}

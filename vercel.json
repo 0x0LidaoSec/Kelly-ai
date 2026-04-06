@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "apps/web/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    },
+    {
+      "src": "apps/api/src/main.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/apps/api/src/main.js"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "/apps/web/dist/assets/$1"
+    },
+    {
+      "src": "/manifest.json",
+      "dest": "/apps/web/dist/manifest.json"
+    },
+    {
+      "src": "/service-worker.js",
+      "dest": "/apps/web/dist/service-worker.js"
+    },
+    {
+      "src": "/robots.txt",
+      "dest": "/apps/web/dist/robots.txt"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/apps/web/dist/index.html"
+    }
+  ]
+}
