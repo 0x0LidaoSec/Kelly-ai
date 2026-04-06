@@ -78,7 +78,7 @@ export default function KellyAIChat() {
     setLoading(true);
 
     try {
-      const data = await apiClient.post('/kelly-ai', {
+      const data = await apiClient.post('/chat', {
         message: userMessage,
         platform,
         game,

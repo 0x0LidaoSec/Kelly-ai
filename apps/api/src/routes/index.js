@@ -6,7 +6,7 @@ const router = Router();
 
 export default () => {
     router.get('/health', healthCheck);
-    router.use('/kelly-ai', kellyAiRouter);
+    router.use('/chat', kellyAiRouter);
 
     return router;
 };

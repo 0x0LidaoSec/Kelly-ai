@@ -36,8 +36,8 @@ function App() {
               <Footer />
             </>
           } />
-          <Route path="/chat" element={<Navigate to="/kelly-ai" replace />} />
-          <Route path="/kelly-ai" element={<KellyAIChat />} />
+          <Route path="/chat" element={<KellyAIChat />} />
+          <Route path="/kelly-ai" element={<Navigate to="/chat" replace />} />
         </Routes>
       </div>
     </Router>
