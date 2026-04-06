@@ -2,20 +2,26 @@ const API_URL = import.meta.env.VITE_API_URL || (window.location.origin.includes
 // If using ngrok, the origin is the ngrok URL. We cannot easily reach the backend over ngrok unless we also proxy it.
 // Wait, the best way for ngrok is to make the frontend proxy the api calls so they go through the same ngrok tunnel!
 const getApiUrl = () => {
-  // If we are on an ngrok URL (or any non-localhost), ALWAYS use the '/api' relative path 
-  // so that the Vite proxy forwards it, avoiding Mixed Content and CORS issues completely.
+  // S'il y a une URL API définie dans les variables d'environnement (Vercel), on l'utilise en priorité
+  if (import.meta.env.VITE_API_URL) {
+    // S'assurer qu'il n'y a pas de slash final pour éviter les doubles slash (ex: https://kelly-ai-api.vercel.app)
+    return import.meta.env.VITE_API_URL.replace(/\/$/, '') + '/api';
+  }
+  // Mode dev ou ngrok : on utilise le proxy local relatif
   if (typeof window !== 'undefined' && !window.location.origin.includes('localhost')) {
     return '/api';
   }
-  return import.meta.env.VITE_API_URL || 'http://localhost:5000';
+  return 'http://localhost:5000/api';
 };
 
 const finalUrl = getApiUrl();
 
 export const apiClient = {
   async post(endpoint, data) {
+    // Si endpoint commence par / on l'enlève pour éviter /api//endpoint
+    const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
     try {
-      const response = await fetch(`${finalUrl}${endpoint}`, {
+      const response = await fetch(`${finalUrl}${cleanEndpoint}`, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
