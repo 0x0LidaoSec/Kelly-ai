@@ -25,9 +25,9 @@ export default function KellyAIChat() {
   const navigate = useNavigate();
   const [platform, setPlatform] = useState(null);
   const [game, setGame] = useState(null);
-  const [style, setStyle] = useState('âš–ï¸ Balanced');
-  const [level, setLevel] = useState('ðŸ“ˆ IntermÃ©diaire');
-  const [aimode, setAimode] = useState('coach'); // 'coach' ou 'youtube'
+  const [style, setStyle] = useState('Balanced Style');
+  const [level, setLevel] = useState('Intermediate');
+  const [aimode, setAimode] = useState('coach');
   const [provider, setProvider] = useState('openai'); // Toujours utiliser OpenRouter
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
@@ -376,10 +376,9 @@ export default function KellyAIChat() {
                     <div className="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-secondary/20">
                         <Sparkles className="w-8 h-8 text-secondary" />
                     </div>
-                    <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-3 tracking-tight">Comment puis-je t'aider ?</h1>
+                    <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-3 tracking-tight">How can I help you?</h1>
                     <p className="text-muted-foreground max-w-md mx-auto text-sm md:text-base leading-relaxed">
-                      Pose-moi des questions sur tes rÃ©glages gaming, demande-moi d'analyser tes extraits, 
-                      ou gÃ©nÃ¨re un script pour ta prochaine vidÃ©o YouTube.
+                      Ask me questions about your gaming settings, request analysis of your clips, or generate a script for your next YouTube video.
                     </p>
                   </div>
                 ) : null
