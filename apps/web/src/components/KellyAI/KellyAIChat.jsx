@@ -127,12 +127,12 @@ export default function KellyAIChat() {
   const [isDesktopCollapsed, setIsDesktopCollapsed] = useState(false);
 
   const renderConfig = () => (
-    <div className="space-y-6 px-1 py-4">
-      <div className="flex items-center justify-between mb-4 px-2">
-         <h2 className="text-[17px] font-bold text-secondary tracking-wide mb-1">Configuration</h2>
+    <div className="space-y-5 px-2 py-4">
+      <div className="flex items-center justify-between mb-2 px-1">
+         <h2 className="text-[17px] font-bold text-secondary tracking-wide">Configuration</h2>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-5">
         {/* Plateforme & Jeu */}
         <div className="space-y-4 pb-2">
           <PlatformSelector selected={platform} onSelect={setPlatform} />

@@ -9,7 +9,7 @@ const PLATFORMS = [
 export default function PlatformSelector({ selected, onSelect }) {
   return (
     <div className="space-y-3">
-      <h3 className="text-[11px] font-bold text-white uppercase tracking-[0.1em] mx-1">
+      <h3 className="text-[11px] font-bold text-secondary uppercase tracking-[0.1em] mx-1">
         PLATEFORME
       </h3>
       <div className="grid grid-cols-3 gap-2">
