@@ -1,11 +1,9 @@
 {
   "framework": null,
-  "buildCommand": "npm --prefix apps/web run build",
+  "buildCommand": "cd apps/web && npm install && npm run build",
   "outputDirectory": "apps/web/dist",
   "env": {
-    "NODE_OPTIONS": "--max-old-space-size=4096",
-    "NODE_ENV": "production",
-    "VERCEL_BUILDS_CACHE_BYPASS": "1"
+    "NODE_ENV": "production"
   },
   "builds": [
     {
@@ -22,7 +20,6 @@
       "src": "/(.*)",
       "dest": "/apps/web/dist/index.html"
     }
-  ],
-  "installCommand": "npm install --legacy-peer-deps"
+  ]
 }
 
