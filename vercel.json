@@ -4,7 +4,8 @@
   "outputDirectory": "apps/web/dist",
   "env": {
     "NODE_OPTIONS": "--max-old-space-size=4096",
-    "NODE_ENV": "production"
+    "NODE_ENV": "production",
+    "VERCEL_BUILDS_CACHE_BYPASS": "1"
   },
   "builds": [
     {
