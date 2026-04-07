@@ -1,7 +1,7 @@
 {
   "name": "Kelly AI",
   "short_name": "Kelly",
-  "description": "Ton coach gaming professionnel",
+  "description": "Ton coach gaming professionnel - Your professional gaming coach",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",

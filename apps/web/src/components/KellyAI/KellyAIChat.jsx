@@ -352,7 +352,7 @@ export default function KellyAIChat() {
 
           {/* Right Side: Slogan */}
           <div className="hidden md:flex items-center text-sm font-medium text-muted-foreground">
-            Ton coach gaming professionnel ðŸŽ®
+            Ton coach gaming professionnel
           </div>
         </header>
 

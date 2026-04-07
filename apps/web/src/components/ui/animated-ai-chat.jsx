@@ -121,7 +121,7 @@ export function AnimatedAIChat({
     commands = [], 
     placeholder = "Pose-moi toutes sortes de questions sur le gaming...",
     headerTitle = "Kelly AI",
-    headerSubtitle = "Ton coach gaming professionnel | Sensibilité optimale en quelques secondes 🎮"
+    headerSubtitle = "Ton coach gaming professionnel | Sensibilite optimale en quelques secondes"
 }) {
     const [activeSuggestion, setActiveSuggestion] = useState(-1);
     const [showCommandPalette, setShowCommandPalette] = useState(false);
