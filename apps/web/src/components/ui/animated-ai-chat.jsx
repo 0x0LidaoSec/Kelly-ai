@@ -16,6 +16,8 @@ import {
     Command,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 function useAutoResizeTextarea({
     minHeight,
@@ -269,9 +271,17 @@ export function AnimatedAIChat({
                                                 : "bg-white/[0.05] border border-white/10 text-white/90 rounded-bl-sm backdrop-blur-md"
                                         )}
                                     >
-                                        <p className="text-sm md:text-base whitespace-pre-wrap leading-relaxed">
-                                            {msg.content}
-                                        </p>
+                                        {msg.role === 'user' ? (
+                                            <p className="text-sm md:text-base whitespace-pre-wrap leading-relaxed">
+                                                {msg.content}
+                                            </p>
+                                        ) : (
+                                            <div className="text-sm md:text-base leading-relaxed space-y-2 [&>p:last-child]:mb-0 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&_li>p]:mb-0 [&_li]:mt-1">
+                                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                                    {msg.content.replace(/\n{3,}/g, '\n\n')}
+                                                </ReactMarkdown>
+                                            </div>
+                                        )}
                                     </div>
                                 </motion.div>
                             ))
