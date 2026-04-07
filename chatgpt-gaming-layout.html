@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KellyAI GPT Layout</title>
+    <!-- Tailwind CSS pour le style rapide (sans installation serveur) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons pour les icônes (similaires à ChatGPT) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom scrollbars (style sombre ChatGPT) */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #424242; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4f4f4f; }
+        
+        /* Classes dynamiques pour la barre latérale */
+        .sidebar-expanded { width: 260px; transform: translateX(0); }
+        .sidebar-collapsed { width: 0; transform: translateX(-100%); }
+        
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+</head>
+<body class="bg-[#212121] text-gray-200 h-screen w-screen overflow-hidden flex">
+
+    <!-- Mobile Overlay (Fond noir semi-transparent quand la sidebar est ouverte sur mobile) -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar (Barre latérale rétractable) -->
+    <aside id="sidebar" class="sidebar-expanded fixed lg:static inset-y-0 left-0 z-50 flex flex-col bg-[#171717] h-full transition-all duration-300 ease-in-out shrink-0 overflow-hidden">
+        
+        <!-- Header Sidebar -->
+        <div class="flex items-center justify-between p-3">
+            <button onclick="toggleSidebar()" class="p-2 hover:bg-[#212121] rounded-md text-gray-400 hover:text-white transition-colors" title="Fermer la barre latérale">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div class="flex gap-1">
+                <button class="p-2 hover:bg-[#212121] rounded-md text-gray-400 hover:text-white transition-colors" title="Rechercher des chats">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+                <button class="p-2 hover:bg-[#212121] rounded-md text-gray-400 hover:text-white transition-colors" title="Nouveau chat">
+                    <i data-lucide="square-pen" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mien Menu Sidebar -->
+        <div class="flex-1 overflow-y-auto px-3 pb-3 flex flex-col gap-6 text-[14px]">
+            <!-- Liens principaux -->
+            <div class="flex flex-col gap-1">
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md font-medium text-white">
+                    <div class="w-6 h-6 bg-white rounded-full flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-black"></i>
+                    </div> 
+                    ChatGPT
+                </a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300"><i data-lucide="image" class="w-4 h-4"></i> Images</a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300"><i data-lucide="layout-grid" class="w-4 h-4"></i> Applications</a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300"><i data-lucide="search-check" class="w-4 h-4"></i> Recherche approfondie</a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300"><i data-lucide="code" class="w-4 h-4"></i> Codex</a>
+                <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300"><i data-lucide="folder" class="w-4 h-4"></i> Projets</a>
+            </div>
+
+            <!-- Section GPT -->
+            <div>
+                <div class="text-xs text-gray-500 font-semibold px-2 mb-2">GPT</div>
+                <div class="flex flex-col gap-1">
+                    <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300 truncate">
+                        <div class="w-5 h-5 rounded-full bg-green-500 flex items-center justify-center text-black text-xs font-bold shrink-0">W</div> Wazzap API Copilote
+                    </a>
+                    <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300 truncate">
+                        <div class="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center text-black text-xs font-bold shrink-0">C</div> CTF Solver
+                    </a>
+                    <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300 truncate">
+                        <div class="w-5 h-5 rounded-full bg-pink-500 flex items-center justify-center text-black text-xs font-bold shrink-0">S</div> Sex GPT – SexEd for everyone
+                    </a>
+                    <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300">
+                        <i data-lucide="compass" class="w-4 h-4"></i> Explorer les GPT
+                    </a>
+                </div>
+            </div>
+
+            <!-- Section Récents -->
+            <div>
+                <div class="text-xs text-gray-500 font-semibold px-2 mb-2">Récents</div>
+                <div class="flex flex-col gap-1">
+                    <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300 truncate">SentinelOne ou concurrent EDR</a>
+                    <a href="#" class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-gray-300 truncate">Vite ngrok autorisation</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Sidebar -->
+        <div class="p-3 flex flex-col gap-1 border-t border-gray-800 text-[14px]">
+            <button class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md text-left">
+                <i data-lucide="sparkles" class="w-4 h-4 rounded-full border border-gray-400 p-[1px]"></i>
+                <div class="flex flex-col">
+                    <span class="font-medium text-gray-200">Profiter de l'offre</span>
+                    <span class="text-xs text-gray-400">Plus d'outils</span>
+                </div>
+            </button>
+            <button class="flex items-center gap-3 p-2 hover:bg-[#212121] rounded-md w-full text-left">
+                <img src="https://api.dicebear.com/7.x/initials/svg?seed=GA" alt="Avatar" class="w-7 h-7 rounded-sm bg-gray-600">
+                <div class="flex flex-col flex-1 truncate">
+                    <span class="font-medium text-gray-200">Ghislain Agao</span>
+                    <span class="text-xs text-gray-400">Compte personnel</span>
+                </div>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Zone principale -->
+    <main class="flex-1 flex flex-col h-full min-w-0 transition-all relative bg-[#212121]">
+        
+        <!-- Barre supérieure (Hamburger quand la sidebar est fermée) -->
+        <div class="flex items-center p-3 sticky top-0 z-10 w-full">
+            <button id="open-sidebar-btn" onclick="toggleSidebar()" class="p-2 hover:bg-[#2f2f2f] rounded-md text-gray-400 hover:text-white transition-colors hidden shrink-0" title="Ouvrir la barre latérale">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div id="top-title" class="ml-3 font-semibold text-lg text-gray-200 hidden flex items-center gap-2">
+                <span class="font-bold">ChatGPT</span> <span class="text-gray-500 text-sm font-normal">1.5</span>
+            </div>
+            <!-- Placer une icône "nouveau chat" sur mobile à droite si on veut imiter -->
+            <button id="mobile-new-chat" class="p-2 ml-auto hover:bg-[#2f2f2f] rounded-md text-gray-400 hidden lg:hidden">
+                <i data-lucide="square-pen" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Contenu de l'application Gaming (Ton contenu original) -->
+        <div class="flex-1 overflow-y-auto w-full scroll-smooth">
+            <div class="max-w-5xl mx-auto p-4 md:p-8 flex flex-col lg:flex-row gap-8">
+                
+                <!-- Panneau Configuration (Gauche dans la zone main) -->
+                <div class="w-full lg:w-80 shrink-0 bg-[#171717] rounded-2xl border border-gray-800 p-5 flex flex-col gap-6 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 to-red-500"></div>
+                    <h2 class="text-lg font-bold text-gray-200">Configuration</h2>
+                    
+                    <!-- Choix de Plateforme -->
+                    <div>
+                        <h3 class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-3">PLATEFORME</h3>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button class="bg-[#2f2f2f] hover:bg-[#3f3f3f] text-white py-2 rounded-lg text-sm font-medium transition-colors border border-red-500/50 shadow-[0_0_10px_rgba(239,68,68,0.15)] glow-red">PC</button>
+                            <button class="bg-[#212121] hover:bg-[#2f2f2f] text-gray-400 py-2 rounded-lg text-sm font-medium border border-gray-800 transition-colors">Android</button>
+                            <button class="bg-[#212121] hover:bg-[#2f2f2f] text-gray-400 py-2 rounded-lg text-sm font-medium border border-gray-800 transition-colors">iPhone</button>
+                        </div>
+                    </div>
+
+                    <!-- Message d'Alerte -->
+                    <div class="bg-blue-900/10 text-blue-400 border border-blue-900/30 rounded-lg p-3 text-sm flex gap-2 items-center">
+                        <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+                        Sélectionne une plateforme d'abord
+                    </div>
+
+                    <!-- Selects (IA, Style, Niveau) -->
+                    <div class="space-y-5">
+                        <div>
+                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                                MODE IA <i data-lucide="sparkles" class="w-3 h-3 text-orange-400"></i>
+                            </label>
+                            <div class="relative">
+                                <select class="w-full bg-[#212121] border border-gray-700 rounded-lg p-2.5 text-sm text-gray-200 focus:outline-none focus:border-red-500 appearance-none">
+                                    <option>🎮 Coach & Sensibilité</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-3 text-gray-500 pointer-events-none"></i>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block mb-2">
+                                STYLE
+                            </label>
+                            <div class="relative">
+                                <select class="w-full bg-[#212121] border border-gray-700 rounded-lg p-2.5 text-sm text-gray-200 focus:outline-none focus:border-red-500 appearance-none">
+                                    <option>⚖️ Balanced</option>
+                                    <option>🎯 Headshot</option>
+                                    <option>⚡ Rush</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-3 text-gray-500 pointer-events-none"></i>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block mb-2">
+                                NIVEAU
+                            </label>
+                            <div class="relative">
+                                <select class="w-full bg-[#212121] border border-gray-700 rounded-lg p-2.5 text-sm text-gray-200 focus:outline-none focus:border-red-500 appearance-none">
+                                    <option>📈 Intermédiaire</option>
+                                    <option>🌱 Débutant</option>
+                                    <option>👑 Compétitif</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-3 text-gray-500 pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Espace Chat Vidé -->
+                <div class="flex-1 flex flex-col items-center justify-center text-center min-h-[50vh] bg-[#1a1a1a]/50 rounded-2xl border border-gray-800/50 p-8 shadow-inner">
+                    <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6 border border-red-500/20 shadow-[0_0_15px_rgba(239,68,68,0.2)]">
+                        <i data-lucide="gamepad-2" class="w-8 h-8 text-red-500"></i>
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-bold mb-4 text-white">Pose-moi toutes sortes de questions sur le gaming...</h1>
+                    <p class="text-gray-400 flex items-center gap-2 justify-center">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-red-500"></i>
+                        Ton coach gaming professionnel
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Script de gestion de la sidebar et des icônes -->
+    <script>
+        // Initialiser les icônes Lucide
+        lucide.createIcons();
+
+        // Éléments du DOM
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('mobile-overlay');
+        const openBtn = document.getElementById('open-sidebar-btn');
+        const topTitle = document.getElementById('top-title');
+        const mobileNewChat = document.getElementById('mobile-new-chat');
+        
+        // État initial : ouvert sur PC, fermé sur mobile
+        let isOpen = window.innerWidth >= 1024;
+
+        function updateSidebarUI() {
+            if (isOpen) {
+                // Sidebar ouverte
+                sidebar.classList.remove('sidebar-collapsed');
+                sidebar.classList.add('sidebar-expanded');
+                
+                // Si on ouvre sur mobile, on affiche le voile noir
+                if (window.innerWidth < 1024) {
+                    overlay.classList.remove('hidden');
+                    overlay.classList.add('block');
+                }
+                
+                // Cacher les boutons de la barre supérieure
+                openBtn.classList.add('hidden');
+                topTitle.classList.add('hidden');
+                mobileNewChat.classList.add('hidden');
+            } else {
+                // Sidebar fermée
+                sidebar.classList.remove('sidebar-expanded');
+                sidebar.classList.add('sidebar-collapsed');
+                
+                // Cacher l'overlay
+                overlay.classList.remove('block');
+                overlay.classList.add('hidden');
+                
+                // Afficher le bouton hamburger
+                openBtn.classList.remove('hidden');
+                
+                // Sur mobile, on affiche en plus "ChatGPT" et le bouton Edit
+                if (window.innerWidth < 1024) {
+                    topTitle.classList.remove('hidden');
+                    mobileNewChat.classList.remove('hidden');
+                } else {
+                    topTitle.classList.add('hidden');
+                    mobileNewChat.classList.add('hidden');
+                }
+            }
+        }
+
+        // Action quand on clique sur le menu Hamburger (Ouverture/Fermeture)
+        function toggleSidebar() {
+            isOpen = !isOpen;
+            updateSidebarUI();
+        }
+
+        // Ecouter la redimension de l'écran pour s'adapter automatiquement
+        window.addEventListener('resize', () => {
+            const isDesktop = window.innerWidth >= 1024;
+            
+            if (isDesktop && !isOpen) {
+                // Sur pc, si on redimensionne et que c'est fermé, on s'assure que l'overlay est caché
+                overlay.classList.add('hidden');
+            } else if (!isDesktop && isOpen) {
+                // Sur mobile, si on redimensionne et que c'est resté ouvert (ex: passage paysage/portrait)
+                overlay.classList.remove('hidden');
+                overlay.classList.add('block');
+            } else if (isDesktop && isOpen) {
+                // Sur pc, si c'est ouvert, on enlève l'overlay mobile
+                overlay.classList.add('hidden');
+                overlay.classList.remove('block');
+            }
+            
+            // Mise à jour de la barre supérieure selon la taille
+            updateSidebarUI();
+        });
+
+        // Appliquer l'interface au chargement initial
+        updateSidebarUI();
+    </script>
+</body>
+</html>

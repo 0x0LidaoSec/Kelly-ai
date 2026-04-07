@@ -18,8 +18,8 @@ import { apiClient } from '../../lib/api';
 import { AnimatedAIChat } from '../ui/animated-ai-chat';
 
 
-const GAME_STYLES = ['ðŸŽ¯ Headshot', 'âš¡ Rush', 'âš–ï¸ Balanced', 'ðŸ”« Sniper'];
-const PLAYER_LEVELS = ['ðŸŒ± DÃ©butant', 'ðŸ“ˆ IntermÃ©diaire', 'ðŸ† AvancÃ©', 'ðŸ‘‘ CompÃ©titif'];
+const GAME_STYLES = ['Target Headshot', 'Rush Fast', 'Balanced Style', 'Sniper Precision'];
+const PLAYER_LEVELS = ['Beginner', 'Intermediate', 'Advanced', 'Competitive'];
 
 export default function KellyAIChat() {
   const navigate = useNavigate();
@@ -38,19 +38,19 @@ export default function KellyAIChat() {
   
   const STORAGE_KEY = 'kelly-ai-history';
 
-  // Charger l'historique depuis localStorage au dÃ©marrage
+  // Load history from localStorage on startup
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
         setMessages(JSON.parse(saved));
       } catch (err) {
-        console.error('Erreur chargement historique:', err);
+        console.error('Error loading history:', err);
       }
     }
   }, []);
 
-  // Sauvegarder l'historique Ã  chaque changement
+  // Save history on each change
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
   }, [messages]);
@@ -65,7 +65,7 @@ export default function KellyAIChat() {
 
   const handleSend = async () => {
     if (!platform || !game) {
-      setCustomAlert('Veuillez sÃ©lectionner une plateforme et un jeu avant de poser une question. ðŸŽ®');
+      setCustomAlert('Please select a platform and game before asking a question.');
       return;
     }
     
@@ -93,7 +93,7 @@ export default function KellyAIChat() {
   const newMsgs = [...prev, { role: 'assistant', content: data.reply }];
   const userQs = prev.filter(m => m.role === 'user').length;
     if (userQs > 0 && userQs % 3 === 0) {
-      newMsgs.push({ role: 'assistant', content: 'ðŸ’¡ Sponsors : Petite pause promo ! Tu veux dominer encore plus ?\n\nTu peux acheter des diamants Free Fire, abonnements et cartes de jeu Ã  petit prix et sans carte bancaire sur notre boutique officielle.\n\nâœ… Paiement 100% sÃ©curisÃ© via Mobile Money\nâš¡ Livraison en moins de 5 minutes\n\nðŸ‘‰ Rends-toi sur kellyyt.com pour faire le plein !' });
+      newMsgs.push({ role: 'assistant', content: 'Check our official store for discounts on games and items at kellyyt.com' });
     }
     return newMsgs;
 });
@@ -103,7 +103,17 @@ export default function KellyAIChat() {
         ...prev,
         {
           role: 'assistant',
-          content: `â',
+          content: `An error occurred. Please try again.`
+        }
+      ]);
+    }
+    setLoading(false);
+  };
+
+  const handleClearHistory = () => {
+    setCustomConfirm({
+      title: 'Clear Chat History',
+      message: 'Are you sure you want to delete all messages?',
       onConfirm: () => {
         setMessages([]);
         localStorage.removeItem(STORAGE_KEY);
@@ -139,8 +149,8 @@ export default function KellyAIChat() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-[#0D0F16] border border-secondary/20 text-[#E3E4E8] rounded-xl">
-              <SelectItem value="coach">ðŸŽ® Coach & SensibilitÃ©</SelectItem>
-              <SelectItem value="youtube">ðŸŽ¬ Script VidÃ©o YouTube</SelectItem>
+            <SelectItem value="coach">Coach Mode</SelectItem>
+            <SelectItem value="youtube">YouTube Script Mode</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -156,7 +166,7 @@ export default function KellyAIChat() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-[#0D0F16] border border-secondary/20 text-[#E3E4E8] rounded-xl">
-                {GAME_STYLES.map((s) => (
+                {['Target Headshot', 'Rush Fast', 'Balanced Style', 'Sniper Precision'].map((s) => (
                   <SelectItem key={s} value={s}>{s}</SelectItem>
                 ))}
               </SelectContent>
@@ -175,7 +185,7 @@ export default function KellyAIChat() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-[#0D0F16] border border-secondary/20 text-[#E3E4E8] rounded-xl">
-                {PLAYER_LEVELS.map((l) => (
+                {['Beginner', 'Intermediate', 'Advanced', 'Competitive'].map((l) => (
                   <SelectItem key={l} value={l}>{l}</SelectItem>
                 ))}
               </SelectContent>
@@ -187,13 +197,14 @@ export default function KellyAIChat() {
         {aimode === 'youtube' && game && (
           <Button
             onClick={async () => {
-              setInput(`Give me 3 viral YouTube video ideas for ${game} and write a complete script.`);
+              const prompt = 'Give me 3 viral YouTube video ideas for ' + game + ' and write a complete script.';
+              setInput(prompt);
               if(window.innerWidth < 1024) setSidebarOpen(false);
             }}
             className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white rounded-xl mt-4"
             size="sm"
           >
-            🎬 Generer IdYouTube
+            Generate YouTube Ideas
           </Button>
         )}
 
