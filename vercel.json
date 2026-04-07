@@ -5,8 +5,8 @@
       "src": "apps/web/package.json",
       "use": "@vercel/static-build",
       "config": {
-        "distDir": "dist",
-        "buildCommand": "cd apps/web && npm run build"
+        "distDir": "apps/web/dist",
+        "buildCommand": "npm --prefix apps/web run build"
       }
     },
     {
@@ -15,7 +15,8 @@
     }
   ],
   "env": {
-    "NODE_OPTIONS": "--max-old-space-size=3072"
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "NODE_ENV": "production"
   },
   "routes": [
     {
@@ -31,6 +32,6 @@
       "dest": "/apps/web/dist/index.html"
     }
   ],
-  "installCommand": "rm -rf node_modules apps/web/node_modules apps/api/node_modules && npm install"
+  "installCommand": "npm install --legacy-peer-deps"
 }
 
