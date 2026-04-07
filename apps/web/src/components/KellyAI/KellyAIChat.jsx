@@ -187,7 +187,7 @@ export default function KellyAIChat() {
         {aimode === 'youtube' && game && (
           <Button
             onClick={async () => {
-              const q = `Donne moi 3 Ã  5 idÃ©es de vidÃ©os YouTube hyper virales pour ${game}, puis Ã©cris un script complet pour l'une d'entre elles.`;
+              const q = `Donne moi 3 à 5 idées de vidéos YouTube hyper virales pour , puis écris un script complet pour l'une d'entre elles.;
               setInput(q);
               if(window.innerWidth < 1024) setSidebarOpen(false);
             }}
