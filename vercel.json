@@ -1,31 +1,21 @@
 {
   "framework": null,
+  "buildCommand": "npm --prefix apps/web run build",
+  "outputDirectory": "apps/web/dist",
+  "env": {
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "NODE_ENV": "production"
+  },
   "builds": [
-    {
-      "src": "apps/web/package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "apps/web/dist",
-        "buildCommand": "npm --prefix apps/web run build"
-      }
-    },
     {
       "src": "apps/api/src/main.js",
       "use": "@vercel/node"
     }
   ],
-  "env": {
-    "NODE_OPTIONS": "--max-old-space-size=4096",
-    "NODE_ENV": "production"
-  },
   "routes": [
     {
       "src": "/api/(.*)",
       "dest": "/apps/api/src/main.js"
-    },
-    {
-      "src": "/(assets/.*|\\.well-known/.*|.*\\.(?:js|css|json|svg|png|jpg|ico|txt|xml|woff2?))$",
-      "dest": "/apps/web/dist/$1"
     },
     {
       "src": "/(.*)",
