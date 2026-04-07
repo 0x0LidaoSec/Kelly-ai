@@ -18,15 +18,15 @@ import { apiClient } from '../../lib/api';
 import { AnimatedAIChat } from '../ui/animated-ai-chat';
 
 
-const GAME_STYLES = ['🎯 Headshot', '⚡ Rush', '⚖️ Balanced', '🔫 Sniper'];
-const PLAYER_LEVELS = ['🌱 Débutant', '📈 Intermédiaire', '🏆 Avancé', '👑 Compétitif'];
+const GAME_STYLES = ['ðŸŽ¯ Headshot', 'âš¡ Rush', 'âš–ï¸ Balanced', 'ðŸ”« Sniper'];
+const PLAYER_LEVELS = ['ðŸŒ± DÃ©butant', 'ðŸ“ˆ IntermÃ©diaire', 'ðŸ† AvancÃ©', 'ðŸ‘‘ CompÃ©titif'];
 
 export default function KellyAIChat() {
   const navigate = useNavigate();
   const [platform, setPlatform] = useState(null);
   const [game, setGame] = useState(null);
-  const [style, setStyle] = useState('⚖️ Balanced');
-  const [level, setLevel] = useState('📈 Intermédiaire');
+  const [style, setStyle] = useState('âš–ï¸ Balanced');
+  const [level, setLevel] = useState('ðŸ“ˆ IntermÃ©diaire');
   const [aimode, setAimode] = useState('coach'); // 'coach' ou 'youtube'
   const [provider, setProvider] = useState('openai'); // Toujours utiliser OpenRouter
   const [messages, setMessages] = useState([]);
@@ -38,7 +38,7 @@ export default function KellyAIChat() {
   
   const STORAGE_KEY = 'kelly-ai-history';
 
-  // Charger l'historique depuis localStorage au démarrage
+  // Charger l'historique depuis localStorage au dÃ©marrage
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
@@ -50,7 +50,7 @@ export default function KellyAIChat() {
     }
   }, []);
 
-  // Sauvegarder l'historique à chaque changement
+  // Sauvegarder l'historique Ã  chaque changement
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
   }, [messages]);
@@ -65,7 +65,7 @@ export default function KellyAIChat() {
 
   const handleSend = async () => {
     if (!platform || !game) {
-      setCustomAlert('Veuillez sélectionner une plateforme et un jeu avant de poser une question. 🎮');
+      setCustomAlert('Veuillez sÃ©lectionner une plateforme et un jeu avant de poser une question. ðŸŽ®');
       return;
     }
     
@@ -93,7 +93,7 @@ export default function KellyAIChat() {
   const newMsgs = [...prev, { role: 'assistant', content: data.reply }];
   const userQs = prev.filter(m => m.role === 'user').length;
     if (userQs > 0 && userQs % 3 === 0) {
-      newMsgs.push({ role: 'assistant', content: '💡 Sponsors : Petite pause promo ! Tu veux dominer encore plus ?\n\nTu peux acheter des diamants Free Fire, abonnements et cartes de jeu à petit prix et sans carte bancaire sur notre boutique officielle.\n\n✅ Paiement 100% sécurisé via Mobile Money\n⚡ Livraison en moins de 5 minutes\n\n👉 Rends-toi sur kellyyt.com pour faire le plein !' });
+      newMsgs.push({ role: 'assistant', content: 'ðŸ’¡ Sponsors : Petite pause promo ! Tu veux dominer encore plus ?\n\nTu peux acheter des diamants Free Fire, abonnements et cartes de jeu Ã  petit prix et sans carte bancaire sur notre boutique officielle.\n\nâœ… Paiement 100% sÃ©curisÃ© via Mobile Money\nâš¡ Livraison en moins de 5 minutes\n\nðŸ‘‰ Rends-toi sur kellyyt.com pour faire le plein !' });
     }
     return newMsgs;
 });
@@ -103,17 +103,7 @@ export default function KellyAIChat() {
         ...prev,
         {
           role: 'assistant',
-          content: `❌ Erreur réseau ou API: ${error.message}`,
-        },
-      ]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const clearHistory = () => {
-    setCustomConfirm({
-      message: 'Es-tu sûr(e) de vouloir effacer tout l\'historique ? 🗑️',
+          content: `â',
       onConfirm: () => {
         setMessages([]);
         localStorage.removeItem(STORAGE_KEY);
@@ -122,187 +112,272 @@ export default function KellyAIChat() {
     });
   };
 
+
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isDesktopCollapsed, setIsDesktopCollapsed] = useState(false);
+
+  const renderConfig = () => (
+    <div className="space-y-6 px-1 py-4">
+      <div className="flex items-center justify-between mb-4 px-2">
+         <h2 className="text-[17px] font-bold text-secondary tracking-wide mb-1">Configuration</h2>
+      </div>
+
+      <div className="space-y-4">
+        {/* Plateforme & Jeu */}
+        <div className="space-y-4 pb-2">
+          <PlatformSelector selected={platform} onSelect={setPlatform} />
+          <GameSelector platform={platform} selected={game} onSelect={setGame} />
+        </div>
+
+        {/* Mode IA */}
+        <div className="space-y-2">
+          <label className="text-[11px] font-bold text-secondary uppercase tracking-[0.1em] flex items-center gap-1 mx-1 mt-6 mb-2">
+            MODE IA <Sparkles className="w-3.5 h-3.5 text-secondary" />
+          </label>
+          <Select value={aimode} onValueChange={setAimode}>
+            <SelectTrigger className="bg-[#0D0F16] border border-secondary/20 font-medium text-[#E3E4E8] hover:bg-[#13151f] hover:border-secondary/40 transition-all w-full rounded-[14px] h-[48px] px-4">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="bg-[#0D0F16] border border-secondary/20 text-[#E3E4E8] rounded-xl">
+              <SelectItem value="coach">ðŸŽ® Coach & SensibilitÃ©</SelectItem>
+              <SelectItem value="youtube">ðŸŽ¬ Script VidÃ©o YouTube</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {/* Style */}
+        {aimode === 'coach' && (
+          <div className="space-y-2">
+            <label className="text-[11px] font-bold text-secondary uppercase tracking-[0.1em] mx-1 mt-6 mb-2 block">
+              STYLE
+            </label>
+            <Select value={style} onValueChange={setStyle}>
+              <SelectTrigger className="bg-[#0D0F16] border border-secondary/20 font-medium text-[#E3E4E8] hover:bg-[#13151f] hover:border-secondary/40 transition-all w-full rounded-[14px] h-[48px] px-4">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-[#0D0F16] border border-secondary/20 text-[#E3E4E8] rounded-xl">
+                {GAME_STYLES.map((s) => (
+                  <SelectItem key={s} value={s}>{s}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
+
+        {/* Level */}
+        {aimode === 'coach' && (
+          <div className="space-y-2">
+            <label className="text-[11px] font-bold text-secondary uppercase tracking-[0.1em] mx-1 mt-6 mb-2 block">
+              NIVEAU
+            </label>
+            <Select value={level} onValueChange={setLevel}>
+              <SelectTrigger className="bg-[#0D0F16] border border-secondary/20 font-medium text-[#E3E4E8] hover:bg-[#13151f] hover:border-secondary/40 transition-all w-full rounded-[14px] h-[48px] px-4">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-[#0D0F16] border border-secondary/20 text-[#E3E4E8] rounded-xl">
+                {PLAYER_LEVELS.map((l) => (
+                  <SelectItem key={l} value={l}>{l}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
+
+        {/* YouTube Button */}
+        {aimode === 'youtube' && game && (
+          <Button
+            onClick={async () => {
+              const q = `Donne moi 3 Ã  5 idÃ©es de vidÃ©os YouTube hyper virales pour ${game}, puis Ã©cris un script complet pour l'une d'entre elles.`;
+              setInput(q);
+              if(window.innerWidth < 1024) setSidebarOpen(false);
+            }}
+            className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white rounded-xl mt-4"
+            size="sm"
+          >
+            ðŸŽ¬ GÃ©nÃ©rer IdÃ©es YouTube
+          </Button>
+        )}
+
+        {/* Clear History */}
+        {messages.length > 0 && (
+          <Button
+            onClick={() => {
+              clearHistory();
+              if(window.innerWidth < 1024) setSidebarOpen(false);
+            }}
+            className="w-full bg-muted/30 border-border hover:bg-muted rounded-xl mt-4 text-sm font-medium"
+            variant="outline"
+          >
+            ðŸ—‘ï¸ Effacer l'historique
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+
   return (
-    <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
-      {/* Background Image with Dark Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src="https://images.unsplash.com/photo-1585065839901-0685055d8b57" 
-          alt="Gaming setup"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/95 via-[#0a0a0a]/90 to-[#0a0a0a]/95"></div>
-      </div>
-
-      {/* Animated Particles Effect */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        {[...Array(15)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-1 h-1 bg-secondary/30 rounded-full"
-            initial={{ 
-              x: Math.random() * window.innerWidth, 
-              y: Math.random() * window.innerHeight,
-              scale: Math.random() * 0.5 + 0.5
-            }}
-            animate={{ 
-              y: [null, Math.random() * window.innerHeight],
-              opacity: [0.3, 0.8, 0.3]
-            }}
-            transition={{ 
-              duration: Math.random() * 10 + 10, 
-              repeat: Infinity,
-              ease: 'linear'
-            }}
+    <div className="flex h-[100dvh] bg-background text-foreground font-sans overflow-hidden w-full relative">
+      
+      {/* Mobile Backdrop */}
+      <AnimatePresence>
+        {sidebarOpen && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSidebarOpen(false)}
+            className="fixed inset-0 bg-black/60 z-40 lg:hidden"
           />
-        ))}
-      </div>
+        )}
+      </AnimatePresence>
 
-      {/* Content */}
-      <div className="relative z-10 p-2 md:p-4 h-[100dvh] flex flex-col">
-        <div className="max-w-[1600px] mx-auto w-full flex-1 flex flex-col lg:flex-row gap-4 md:gap-6 min-h-0">
-          
-          {/* Sidebar - Configuration */}
-          <div className="w-full lg:w-80 shrink-0 flex flex-col gap-4 overflow-y-auto hide-scrollbar pb-4 md:pb-8 pr-1 md:pr-2">
-            
-            {/* Header with Back Button */}
-            <div className="flex flex-col items-center justify-center pt-2">
-              <div className="w-full flex justify-start mb-2">
-                <Button
-                  onClick={() => navigate('/')}
-                  variant="ghost"
-                  size="sm"
-                  className="text-secondary hover:bg-secondary/20"
-                >
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  Retour
-                </Button>
-              </div>
+      {/* Sidebar - Desktop */}
+      <aside className={`hidden lg:flex flex-col bg-card border-r border-border shrink-0 z-20 shadow-[4px_0_24px_-10px_rgba(0,0,0,0.1)] transition-all duration-300 ease-in-out ${isDesktopCollapsed ? 'w-[72px]' : 'w-[260px]'}`}>
 
+        {isDesktopCollapsed && (
+             <div className="flex-1 overflow-y-auto no-scrollbar py-4 px-2 flex flex-col items-center gap-6">
+                <div onClick={() => setIsDesktopCollapsed(false)} className="bg-secondary text-primary-foreground w-8 h-8 rounded-lg flex items-center justify-center shrink-0 shadow-sm cursor-pointer hover:opacity-80 transition-opacity" title="Kelly AI">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div className="w-10 h-10 rounded-xl bg-muted/50 text-muted-foreground flex items-center justify-center hover:text-secondary hover:bg-secondary/10 cursor-pointer transition-colors shadow-sm border border-border/50 mt-4" title="Configuration" onClick={() => setIsDesktopCollapsed(false)}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                </div>
+                <div className="w-10 h-10 rounded-xl bg-muted/50 text-muted-foreground flex items-center justify-center hover:text-secondary hover:bg-secondary/10 cursor-pointer transition-colors shadow-sm border border-border/50" title="Plateforme" onClick={() => setIsDesktopCollapsed(false)}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h4"></path><path d="M14 12h4"></path><path d="M16 10v4"></path></svg>
+                </div>
+             </div>
+        )}
+
+        {!isDesktopCollapsed && (
+            <div className="flex-1 overflow-y-auto no-scrollbar p-3 relative">
+              {renderConfig()}
+            </div>
+        )}
+
+      </aside>
+
+      {/* Sidebar - Mobile */}
+      <AnimatePresence>
+        {sidebarOpen && (
+          <motion.aside 
+            initial={{ x: '-100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '-100%' }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.3 }}
+            className="fixed inset-y-0 left-0 z-50 w-[280px] bg-card border-r border-border flex flex-col lg:hidden shadow-2xl"
+          >
+            <div className="flex items-center justify-between p-3 border-b border-border/50">
+               <div className="flex-1"></div>
+              <button 
+                onClick={() => setSidebarOpen(false)}
+                className="p-2 ml-2 text-muted-foreground hover:text-foreground rounded-md hover:bg-muted"
+              >
+                 <X className="w-5 h-5" />
+              </button>
             </div>
 
-            <Card className="bg-background/60 border-secondary/30 backdrop-blur-sm shadow-xl">
-              <CardHeader className="py-4">
-                <CardTitle className="text-base text-secondary">Configuration</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-5">
-                <PlatformSelector selected={platform} onSelect={setPlatform} />
-                <GameSelector platform={platform} selected={game} onSelect={setGame} />
+            <div className="flex-1 overflow-y-auto no-scrollbar p-3">
+              {renderConfig()}
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
 
-                {/* Mode IA */}
-                <div className="space-y-2">
-                  <label className="text-xs font-semibold text-secondary uppercase tracking-wider flex items-center gap-1">
-                    Mode IA
-                    <Sparkles className="w-3 h-3 text-secondary" />
-                  </label>
-                  <Select value={aimode} onValueChange={setAimode}>
-                    <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent className="bg-background/90 border-secondary/30">
-                      <SelectItem value="coach">🎮 Coach & Sensibilité</SelectItem>
-                      <SelectItem value="youtube">🎬 Script Vidéo YouTube</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+      {/* Main Content Area */}
+      <main className="flex-1 flex flex-col h-full relative min-w-0 bg-background/50">
+        {/* Header - Mobile & Desktop Toggle */}
+        <header className="h-14 flex items-center px-4 shrink-0 sticky top-0 bg-transparent z-10 w-full justify-between mt-2 border-b border-border/10 pb-2">
+          
+          {/* Left Side: Toggles + Logo */}
+          <div className="flex items-center gap-3">
+            {/* Desktop Toggle */}
+            <button 
+              onClick={() => setIsDesktopCollapsed(!isDesktopCollapsed)} 
+              className="hidden lg:flex items-center justify-center w-8 h-8 rounded-full bg-background hover:bg-secondary/10 text-muted-foreground hover:text-secondary border border-secondary/20 shadow-sm transition-all duration-300"
+              title={isDesktopCollapsed ? "Ouvrir la sidebar" : "Fermer la sidebar"}
+            >
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                width="16" 
+                height="16" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2.5" 
+                strokeLinecap="round" 
+                strokeLinejoin="round"
+                className={`transition-transform duration-300 ease-in-out text-secondary ${isDesktopCollapsed ? 'rotate-180' : 'rotate-0'}`}
+              >
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+            </button>
 
-                {/* Style (caché si YouTube) */}
-                {aimode === 'coach' && (
-                  <div className="space-y-2">
-                    <label className="text-xs font-semibold text-secondary uppercase tracking-wider">
-                      Style
-                    </label>
-                    <Select value={style} onValueChange={setStyle}>
-                      <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent className="bg-background/90 border-secondary/30">
-                        {GAME_STYLES.map((s) => (
-                          <SelectItem key={s} value={s}>
-                            {s}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                )}
+            {/* Mobile Toggle */}
+            <button 
+              onClick={() => setSidebarOpen(true)} 
+              className="lg:hidden flex items-center justify-center w-8 h-8 rounded-full bg-background hover:bg-muted text-muted-foreground hover:text-foreground border border-secondary/20 shadow-sm transition-all duration-300"
+            >
+              <svg 
+                xmlns="http://www.w3.org/2000/svg" 
+                width="16" 
+                height="16" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2.5" 
+                strokeLinecap="round" 
+                strokeLinejoin="round"
+                className="rotate-180 text-secondary"
+              >
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+            </button>
 
-                {/* Level (caché si YouTube) */}
-                {aimode === 'coach' && (
-                  <div className="space-y-2">
-                    <label className="text-xs font-semibold text-secondary uppercase tracking-wider">
-                      Niveau
-                    </label>
-                    <Select value={level} onValueChange={setLevel}>
-                      <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent className="bg-background/90 border-secondary/30">
-                        {PLAYER_LEVELS.map((l) => (
-                          <SelectItem key={l} value={l}>
-                            {l}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                )}
-
-                {/* Bouton pour générer direct (YouTube mode only) */}
-                {aimode === 'youtube' && game && (
-                  <Button
-                    onClick={async () => {
-                      const q = `Donne moi 3 à 5 idées de vidéos YouTube hyper virales pour ${game}, puis écris un script complet pour l'une d'entre elles.`;
-                      setInput(q);
-                    }}
-                    className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white shadow-lg shadow-red-500/20"
-                    size="sm"
-                  >
-                    🎬 Générer Idées YouTube
-                  </Button>
-                )}
-
-                {/* Clear History */}
-                {messages.length > 0 && (
-                  <Button
-                    onClick={clearHistory}
-                    className="w-full bg-secondary/10 border border-secondary/50 hover:bg-secondary/30 text-foreground"
-                    size="sm"
-                    variant="outline"
-                  >
-                    🗑️ Effacer l'historique
-                  </Button>
-                )}
-              </CardContent>
-            </Card>
+            {/* Logo Kelly AI */}
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-secondary" />
+              <span className="font-bold text-lg text-secondary">Kelly AI</span>
+            </div>
           </div>
 
-          {/* Chat Area */}
-          <div className="flex-1 flex flex-col min-h-0 bg-background/50 border border-secondary/20 shadow-2xl lg:shadow-none rounded-2xl lg:rounded-none overflow-hidden backdrop-blur-md">
-            <AnimatedAIChat 
+          {/* Right Side: Slogan */}
+          <div className="hidden md:flex items-center text-sm font-medium text-muted-foreground">
+            Ton coach gaming professionnel ðŸŽ®
+          </div>
+        </header>
+
+        {/* Chat Area */}
+        <div className="flex-1 w-full overflow-hidden flex flex-col relative h-full">
+           <AnimatedAIChat 
               value={input}
               setValue={setInput}
               isTyping={loading}
               handleSendMessage={handleSend}
               messages={messages}
               commands={[
-                  { icon: <Sparkles className="w-4 h-4" />, label: "Générer Idées YouTube", description: "Vidéos virales", prefix: "/youtube" },
-                  { icon: <Sparkles className="w-4 h-4" />, label: "Sensibilité Android", description: "Trouve ta sensi Android", prefix: "/sensi android" },
-                  { icon: <Sparkles className="w-4 h-4" />, label: "Sensibilité iPhone", description: "Trouve ta sensi iOS", prefix: "/sensi ios" },
+                  { icon: <Sparkles className="w-4 h-4" />, label: "GÃ©nÃ©rer IdÃ©es YouTube", description: "VidÃ©os virales", prefix: "/youtube" },
+                  { icon: <Sparkles className="w-4 h-4" />, label: "SensibilitÃ© Android", description: "Trouve ta sensi Android", prefix: "/sensi android" },
+                  { icon: <Sparkles className="w-4 h-4" />, label: "SensibilitÃ© iPhone", description: "Trouve ta sensi iOS", prefix: "/sensi ios" },
               ]}
               headerTitle={null}
               headerSubtitle={
-                <div className="mt-6 space-y-3 flex flex-col items-center text-center">
-                  <p className="text-xl md:text-2xl text-foreground/80 font-semibold leading-relaxed max-w-lg mb-4">Pose-moi toutes sortes de questions sur le gaming, je réponds à tout ! 🎮</p>
-                </div>
+                messages.length === 0 ? (
+                  <div className="mt-8 flex flex-col items-center justify-center text-center px-4 h-full w-full">
+                    <div className="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-secondary/20">
+                        <Sparkles className="w-8 h-8 text-secondary" />
+                    </div>
+                    <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-3 tracking-tight">Comment puis-je t'aider ?</h1>
+                    <p className="text-muted-foreground max-w-md mx-auto text-sm md:text-base leading-relaxed">
+                      Pose-moi des questions sur tes rÃ©glages gaming, demande-moi d'analyser tes extraits, 
+                      ou gÃ©nÃ¨re un script pour ta prochaine vidÃ©o YouTube.
+                    </p>
+                  </div>
+                ) : null
               }
             />
-          </div>
         </div>
-      </div>
 
-      {/* Bottom Gradient Fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background flex-none to-transparent z-0 pointer-events-none"></div>
+      </main>
 
       {/* Custom Alert Modal */}
       <AnimatePresence>

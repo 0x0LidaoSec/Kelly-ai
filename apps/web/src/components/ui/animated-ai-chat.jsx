@@ -235,16 +235,8 @@ export function AnimatedAIChat({
             </div>
 
             <div className="w-full h-full flex flex-col relative z-10 px-2 lg:px-4 space-y-2">
-                {/* Persistent Chat Header */}
-                <div className="flex items-center justify-between border-b border-white/10 pb-3 pt-3">
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-secondary glow-red-text" />
-                    <h1 className="text-xl font-bold bg-gradient-to-r from-secondary via-red-400 to-red-500 bg-clip-text text-transparent">Kelly AI</h1>
-                  </div>
-                  <p className="hidden sm:block text-xs md:text-sm text-white/50">Ton coach gaming professionnel 🎮</p>
-                </div>
                 {/* Messages Area */}
-                <div className="flex-1 overflow-y-auto space-y-4 pt-4 pb-2 pr-2 custom-scrollbar flex flex-col">
+                <div className="flex-1 overflow-y-auto space-y-4 pt-2 pb-2 pr-2 custom-scrollbar flex flex-col">
                     <AnimatePresence>
                         {messages.length === 0 ? (
                             <motion.div

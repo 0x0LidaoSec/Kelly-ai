@@ -31,7 +31,7 @@ const PLATFORM_GAMES = {
 export default function GameSelector({ platform, selected, onSelect }) {
   if (!platform) {
     return (
-      <div className="p-4 bg-background/40 rounded-lg text-muted-foreground text-center text-sm border border-secondary/20">
+      <div className="py-5 px-4 bg-[#0A0D14] border border-secondary/10 rounded-[14px] text-[#A1A1AA] text-center text-[13.5px] tracking-wide font-medium mx-1 mt-4 shadow-sm flex items-center justify-center">
         Sélectionne une plateforme d'abord
       </div>
     );
@@ -41,8 +41,8 @@ export default function GameSelector({ platform, selected, onSelect }) {
   const isCustomGame = selected && !games.includes(selected);
 
   return (
-    <div className="space-y-4">
-      <h3 className="text-xs font-semibold text-secondary uppercase tracking-wider">
+    <div className="w-full mt-5">
+      <h3 className="text-[11px] font-bold text-secondary uppercase tracking-[0.1em] mx-1 mt-1 mb-2 block w-full">
         Jeu
       </h3>
       
