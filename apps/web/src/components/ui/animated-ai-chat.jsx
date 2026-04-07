@@ -234,7 +234,15 @@ export function AnimatedAIChat({
                 <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full mix-blend-normal filter blur-[128px] animate-pulse delay-700" />
             </div>
 
-            <div className="w-full h-full flex flex-col relative z-10 px-2 lg:px-4 space-y-4">
+            <div className="w-full h-full flex flex-col relative z-10 px-2 lg:px-4 space-y-2">
+                {/* Persistent Chat Header */}
+                <div className="flex items-center justify-between border-b border-white/10 pb-3 pt-3">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-secondary glow-red-text" />
+                    <h1 className="text-xl font-bold bg-gradient-to-r from-secondary via-red-400 to-red-500 bg-clip-text text-transparent">Kelly AI</h1>
+                  </div>
+                  <p className="hidden sm:block text-xs md:text-sm text-white/50">Ton coach gaming professionnel 🎮</p>
+                </div>
                 {/* Messages Area */}
                 <div className="flex-1 overflow-y-auto space-y-4 pt-4 pb-2 pr-2 custom-scrollbar flex flex-col">
                     <AnimatePresence>
@@ -247,12 +255,8 @@ export function AnimatedAIChat({
                                 className="m-auto text-center space-y-4 flex flex-col items-center justify-center p-6 h-full"
                             >
                                 <Sparkles className="w-12 h-12 text-secondary/50 glow-red-text mb-2" />
-                                <h2 className="text-3xl font-bold bg-gradient-to-r from-secondary via-red-400 to-red-500 bg-clip-text text-transparent pb-1">
-                                    {headerTitle}
-                                </h2>
-                                <p className="text-white/50 text-sm max-w-md">
-                                    {headerSubtitle}
-                                </p>
+                                {headerTitle}
+                                {headerSubtitle}
                             </motion.div>
                         ) : (
                             messages.map((msg, idx) => (

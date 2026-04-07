@@ -163,7 +163,7 @@ export default function KellyAIChat() {
         <div className="max-w-[1600px] mx-auto w-full flex-1 flex flex-col lg:flex-row gap-4 md:gap-6 min-h-0">
           
           {/* Sidebar - Configuration */}
-          <div className="w-full lg:w-80 shrink-0 flex flex-col gap-4 overflow-y-auto custom-scrollbar pb-4 md:pb-8 pr-1 md:pr-2">
+          <div className="w-full lg:w-80 shrink-0 flex flex-col gap-4 overflow-y-auto hide-scrollbar pb-4 md:pb-8 pr-1 md:pr-2">
             
             {/* Header with Back Button */}
             <div className="flex flex-col items-center justify-center pt-2">
@@ -178,16 +178,7 @@ export default function KellyAIChat() {
                   Retour
                 </Button>
               </div>
-              <div className="flex items-center justify-center gap-2 mb-1">
-                <Sparkles className="w-5 h-5 glow-red-text" />
-                <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-secondary via-red-400 to-red-500 bg-clip-text text-transparent glow-red-text">
-                  Kelly AI
-                </h1>
-                <Sparkles className="w-5 h-5 glow-red-text" />
-              </div>
-              <p className="text-muted-foreground text-xs text-center px-4">
-                Ton coach gaming professionnel | Sensibilité optimale en quelques secondes 🎮
-              </p>
+
             </div>
 
             <Card className="bg-background/60 border-secondary/30 backdrop-blur-sm shadow-xl">
@@ -300,7 +291,11 @@ export default function KellyAIChat() {
                   { icon: <Sparkles className="w-4 h-4" />, label: "Sensibilité iPhone", description: "Trouve ta sensi iOS", prefix: "/sensi ios" },
               ]}
               headerTitle={null}
-              headerSubtitle={null}
+              headerSubtitle={
+                <div className="mt-6 space-y-3 flex flex-col items-center text-center">
+                  <p className="text-xl md:text-2xl text-foreground/80 font-semibold leading-relaxed max-w-lg mb-4">Pose-moi toutes sortes de questions sur le gaming, je réponds à tout ! 🎮</p>
+                </div>
+              }
             />
           </div>
         </div>
