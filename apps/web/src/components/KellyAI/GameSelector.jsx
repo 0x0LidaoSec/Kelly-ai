@@ -55,7 +55,7 @@ export default function GameSelector({ platform, selected, onSelect }) {
             className={`transition-all text-xs h-auto min-h-[44px] py-2 px-1 whitespace-normal leading-tight text-center font-semibold rounded-[10px] ${
               selected === game && !isCustomGame
                 ? 'bg-secondary/15 hover:bg-secondary/20 text-white shadow-[0_0_12px_rgba(255,0,0,0.3)] border border-secondary/60'
-                : 'bg-[#1a1d2e] hover:bg-[#232836] hover:border-secondary/40 text-[#8B92A9] border border-secondary/20'
+                : 'bg-[#212530]/70 hover:bg-[#2A2F3D] hover:border-secondary/40 text-[#8B92A9] border border-secondary/20'
             }`}
           >
             {game}
