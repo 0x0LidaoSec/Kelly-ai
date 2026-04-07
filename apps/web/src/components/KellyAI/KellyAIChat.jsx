@@ -128,7 +128,7 @@ export default function KellyAIChat() {
 
   const renderConfig = () => (
     <div className="space-y-5 px-2 py-4">
-      <div className="flex items-center justify-between mb-2 px-1">
+      <div className="flex items-center justify-center mb-4 px-1">
          <h2 className="text-[17px] font-bold text-secondary tracking-wide">Configuration</h2>
       </div>
 
