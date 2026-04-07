@@ -187,13 +187,13 @@ export default function KellyAIChat() {
         {aimode === 'youtube' && game && (
           <Button
             onClick={async () => {
-              setInput(`Donne moi 3 à 5 idées de vidéos YouTube hyper virales pour ${game}, puis écris un script complet pour l'une d'entre elles.`);
+              setInput(`Donne-moi 3 idées de videos YouTube virales pour ${game}, puis écris un script complet.`);
               if(window.innerWidth < 1024) setSidebarOpen(false);
             }}
             className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white rounded-xl mt-4"
             size="sm"
           >
-            ðŸŽ¬ GÃ©nÃ©rer IdÃ©es YouTube
+            🎬 Generer IdYouTube
           </Button>
         )}
 
@@ -207,7 +207,7 @@ export default function KellyAIChat() {
             className="w-full bg-muted/30 border-border hover:bg-muted rounded-xl mt-4 text-sm font-medium"
             variant="outline"
           >
-            ðŸ—‘ï¸ Effacer l'historique
+            🗑️ Effacer historique
           </Button>
         )}
       </div>
