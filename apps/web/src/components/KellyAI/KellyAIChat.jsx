@@ -15,6 +15,7 @@ import {
 import PlatformSelector from './PlatformSelector';
 import GameSelector from './GameSelector';
 import { apiClient } from '../../lib/api';
+import { AnimatedAIChat } from '../ui/animated-ai-chat';
 
 
 const GAME_STYLES = ['🎯 Headshot', '⚡ Rush', '⚖️ Balanced', '🔫 Sniper'];
@@ -286,90 +287,18 @@ export default function KellyAIChat() {
 
             {/* Chat Area */}
             <div className="lg:col-span-3 space-y-4 flex flex-col">
-              <Card className="bg-background/60 border-secondary/30 backdrop-blur-sm h-[55vh] min-h-[400px] lg:h-[600px] flex flex-col">
-                <CardContent className="flex-1 overflow-y-auto p-4 space-y-4 flex flex-col">
-                  <AnimatePresence>
-                    {messages.length === 0 ? (
-                      <motion.div
-                        key="empty"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="h-full flex flex-col items-center justify-center text-muted-foreground text-center space-y-4"
-                      >
-                        <Sparkles className="w-12 h-12 text-secondary/50" />
-                        <div className="space-y-2">
-                          <p className="text-lg font-medium text-foreground">
-                            Pose-moi toutes sortes de questions sur le gaming, je réponds à tout !
-                          </p>
-                          <p className="text-base text-muted-foreground">
-                            Besoin d'un script pour une vidéo ? Je suis là, n'hésite pas.
-                          </p>
-                        </div>
-                      </motion.div>
-                    ) : (
-                      messages.map((msg, idx) => (
-                        <motion.div
-                          key={`msg-${idx}`}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className={`flex w-full ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                        >
-                          <div
-                            className={`w-fit max-w-[85%] md:max-w-[75%] lg:max-w-[65%] px-4 py-3 rounded-xl shadow-md ${
-                              msg.role === 'user'
-                                ? 'bg-secondary text-secondary-foreground glow-red rounded-tr-none'
-                                : 'bg-background/80 text-foreground border border-secondary/30 rounded-tl-none'
-                            }`}
-                          >
-                            <p className="text-sm md:text-base whitespace-pre-wrap leading-relaxed">{msg.content}</p>
-                          </div>
-                        </motion.div>
-                      ))
-                    )}
-                    {loading && (
-                      <motion.div
-                        key="loader"
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
-                        className="flex w-full justify-start mt-4"
-                      >
-                        <div className="bg-background/80 px-4 py-3 rounded-xl rounded-tl-none flex items-center gap-3 border border-secondary/30">
-                          <Loader2 className="w-5 h-5 animate-spin text-secondary" />
-                          <span className="text-sm md:text-base text-muted-foreground">Calcul de l'optimisation en cours...</span>
-                        </div>
-                      </motion.div>
-                    )}
-                    <div ref={messagesEndRef} className="h-4" />
-                  </AnimatePresence>
-                </CardContent>
-              </Card>
-
-              {/* Input */}
-              <div className="flex flex-col sm:flex-row gap-2 mt-auto">
-                <Textarea
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyPress={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      if (!loading) handleSend();
-                    }
-                  }}
-                  placeholder="Pose ta question Ã  Kelly AI..."
-                  className="bg-background/40 border-secondary/30 text-foreground resize-none flex-1 min-h-[60px]"
-                  rows={2}
-                />
-                <Button
-                  onClick={handleSend}
-                  disabled={loading}
-                  className="bg-secondary hover:bg-secondary/90 text-secondary-foreground glow-red disabled:opacity-50 h-auto py-3 sm:py-0 sm:h-[60px] sm:w-[60px] flex items-center justify-center shrink-0 rounded-lg"
-                >
-                  <Send className="w-5 h-5" />
-                  <span className="sm:hidden ml-2 font-semibold">Envoyer</span>
-                </Button>
-              </div>
+              <AnimatedAIChat 
+                value={input}
+                setValue={setInput}
+                isTyping={loading}
+                handleSendMessage={handleSend}
+                messages={messages}
+                commands={[
+                    { icon: <Sparkles className="w-4 h-4" />, label: "Générer Idées YouTube", description: "Vidéos virales", prefix: "/youtube" },
+                    { icon: <Sparkles className="w-4 h-4" />, label: "Sensibilité Android", description: "Trouve ta sensi Android", prefix: "/sensi android" },
+                    { icon: <Sparkles className="w-4 h-4" />, label: "Sensibilité iPhone", description: "Trouve ta sensi iOS", prefix: "/sensi ios" },
+                ]}
+              />
             </div>
           </div>
         </div>
