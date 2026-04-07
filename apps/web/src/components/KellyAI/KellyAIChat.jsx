@@ -159,147 +159,149 @@ export default function KellyAIChat() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 p-4 md:p-8">
-        <div className="max-w-6xl mx-auto">
-          {/* Header with Back Button */}
-          <div className="flex items-center justify-between mb-8">
-            <Button
-              onClick={() => navigate('/')}
-              variant="ghost"
-              className="text-secondary hover:bg-secondary/20"
-            >
-              <ArrowLeft className="w-5 h-5 mr-2" />
-              Retour
-            </Button>
-          </div>
-
-          {/* Header */}
-          <div className="text-center mb-8">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Sparkles className="w-8 h-8 glow-red-text" />
-              <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-secondary via-red-400 to-red-500 bg-clip-text text-transparent glow-red-text">
-                Kelly AI
-              </h1>
-              <Sparkles className="w-8 h-8 glow-red-text" />
+      <div className="relative z-10 p-2 md:p-4 h-[100dvh] flex flex-col">
+        <div className="max-w-[1600px] mx-auto w-full flex-1 flex flex-col lg:flex-row gap-4 md:gap-6 min-h-0">
+          
+          {/* Sidebar - Configuration */}
+          <div className="w-full lg:w-80 shrink-0 flex flex-col gap-4 overflow-y-auto custom-scrollbar pb-4 md:pb-8 pr-1 md:pr-2">
+            
+            {/* Header with Back Button */}
+            <div className="flex flex-col items-center justify-center pt-2">
+              <div className="w-full flex justify-start mb-2">
+                <Button
+                  onClick={() => navigate('/')}
+                  variant="ghost"
+                  size="sm"
+                  className="text-secondary hover:bg-secondary/20"
+                >
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Retour
+                </Button>
+              </div>
+              <div className="flex items-center justify-center gap-2 mb-1">
+                <Sparkles className="w-5 h-5 glow-red-text" />
+                <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-secondary via-red-400 to-red-500 bg-clip-text text-transparent glow-red-text">
+                  Kelly AI
+                </h1>
+                <Sparkles className="w-5 h-5 glow-red-text" />
+              </div>
+              <p className="text-muted-foreground text-xs text-center px-4">
+                Ton coach gaming professionnel | Sensibilité optimale en quelques secondes 🎮
+              </p>
             </div>
-            <p className="text-muted-foreground text-lg">
-              Ton coach gaming professionnel | Sensibilité optimale en quelques secondes 🎮
-            </p>
-          </div>
 
-          <div className="grid lg:grid-cols-4 gap-6">
-            {/* Sidebar - Configuration */}
-            <div className="lg:col-span-1 space-y-6">
-              <Card className="bg-background/60 border-secondary/30 backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="text-lg text-secondary">Configuration</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <PlatformSelector selected={platform} onSelect={setPlatform} />
-                  <GameSelector platform={platform} selected={game} onSelect={setGame} />
+            <Card className="bg-background/60 border-secondary/30 backdrop-blur-sm shadow-xl">
+              <CardHeader className="py-4">
+                <CardTitle className="text-base text-secondary">Configuration</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-5">
+                <PlatformSelector selected={platform} onSelect={setPlatform} />
+                <GameSelector platform={platform} selected={game} onSelect={setGame} />
 
-                  {/* Mode IA */}
+                {/* Mode IA */}
+                <div className="space-y-2">
+                  <label className="text-xs font-semibold text-secondary uppercase tracking-wider flex items-center gap-1">
+                    Mode IA
+                    <Sparkles className="w-3 h-3 text-secondary" />
+                  </label>
+                  <Select value={aimode} onValueChange={setAimode}>
+                    <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background/90 border-secondary/30">
+                      <SelectItem value="coach">🎮 Coach & Sensibilité</SelectItem>
+                      <SelectItem value="youtube">🎬 Script Vidéo YouTube</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Style (caché si YouTube) */}
+                {aimode === 'coach' && (
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold text-secondary uppercase tracking-wider flex items-center gap-1">
-                      Mode IA
-                      <Sparkles className="w-3 h-3 text-secondary" />
+                    <label className="text-xs font-semibold text-secondary uppercase tracking-wider">
+                      Style
                     </label>
-                    <Select value={aimode} onValueChange={setAimode}>
+                    <Select value={style} onValueChange={setStyle}>
                       <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="bg-background/90 border-secondary/30">
-                        <SelectItem value="coach">🎮 Coach & Sensibilité</SelectItem>
-                        <SelectItem value="youtube">🎬 Script Vidéo YouTube</SelectItem>
+                        {GAME_STYLES.map((s) => (
+                          <SelectItem key={s} value={s}>
+                            {s}
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
+                )}
 
-                  {/* Style (cáché si YouTube) */}
-                  {aimode === 'coach' && (
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold text-secondary uppercase tracking-wider">
-                        Style
-                      </label>
-                      <Select value={style} onValueChange={setStyle}>
-                        <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent className="bg-background/90 border-secondary/30">
-                          {GAME_STYLES.map((s) => (
-                            <SelectItem key={s} value={s}>
-                              {s}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  )}
+                {/* Level (caché si YouTube) */}
+                {aimode === 'coach' && (
+                  <div className="space-y-2">
+                    <label className="text-xs font-semibold text-secondary uppercase tracking-wider">
+                      Niveau
+                    </label>
+                    <Select value={level} onValueChange={setLevel}>
+                      <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent className="bg-background/90 border-secondary/30">
+                        {PLAYER_LEVELS.map((l) => (
+                          <SelectItem key={l} value={l}>
+                            {l}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                )}
 
-                  {/* Level (caché si YouTube) */}
-                  {aimode === 'coach' && (
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold text-secondary uppercase tracking-wider">
-                        Niveau
-                      </label>
-                      <Select value={level} onValueChange={setLevel}>
-                        <SelectTrigger className="bg-background/40 border-secondary/30 text-foreground">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent className="bg-background/90 border-secondary/30">
-                          {PLAYER_LEVELS.map((l) => (
-                            <SelectItem key={l} value={l}>
-                              {l}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  )}
+                {/* Bouton pour générer direct (YouTube mode only) */}
+                {aimode === 'youtube' && game && (
+                  <Button
+                    onClick={async () => {
+                      const q = `Donne moi 3 à 5 idées de vidéos YouTube hyper virales pour ${game}, puis écris un script complet pour l'une d'entre elles.`;
+                      setInput(q);
+                    }}
+                    className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white shadow-lg shadow-red-500/20"
+                    size="sm"
+                  >
+                    🎬 Générer Idées YouTube
+                  </Button>
+                )}
 
-                  {/* Bouton pour générer direct (YouTube mode only) */}
-                  {aimode === 'youtube' && game && (
-                    <Button
-                      onClick={async () => {
-                        const q = `Donne moi 3 à 5 idées de vidéos YouTube hyper virales pour \${game}, puis écris un script complet pour l'une d'entre elles.`;
-                        setInput(q);
-                      }}
-                      className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white shadow-lg shadow-red-500/20"
-                      size="sm"
-                    >
-                      🎬 Générer Idées YouTube
-                    </Button>
-                  )}
+                {/* Clear History */}
+                {messages.length > 0 && (
+                  <Button
+                    onClick={clearHistory}
+                    className="w-full bg-secondary/10 border border-secondary/50 hover:bg-secondary/30 text-foreground"
+                    size="sm"
+                    variant="outline"
+                  >
+                    🗑️ Effacer l'historique
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
+          </div>
 
-                  {/* Clear History */}
-                  {messages.length > 0 && (
-                    <Button
-                      onClick={clearHistory}
-                      className="w-full bg-secondary hover:bg-secondary/90 text-secondary-foreground glow-red"
-                      size="sm"
-                    >
-                      🗑️ Effacer l'historique
-                    </Button>
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Chat Area */}
-            <div className="lg:col-span-3 space-y-4 flex flex-col">
-              <AnimatedAIChat 
-                value={input}
-                setValue={setInput}
-                isTyping={loading}
-                handleSendMessage={handleSend}
-                messages={messages}
-                commands={[
-                    { icon: <Sparkles className="w-4 h-4" />, label: "Générer Idées YouTube", description: "Vidéos virales", prefix: "/youtube" },
-                    { icon: <Sparkles className="w-4 h-4" />, label: "Sensibilité Android", description: "Trouve ta sensi Android", prefix: "/sensi android" },
-                    { icon: <Sparkles className="w-4 h-4" />, label: "Sensibilité iPhone", description: "Trouve ta sensi iOS", prefix: "/sensi ios" },
-                ]}
-              />
-            </div>
+          {/* Chat Area */}
+          <div className="flex-1 flex flex-col min-h-0 bg-background/50 border border-secondary/20 shadow-2xl lg:shadow-none rounded-2xl lg:rounded-none overflow-hidden backdrop-blur-md">
+            <AnimatedAIChat 
+              value={input}
+              setValue={setInput}
+              isTyping={loading}
+              handleSendMessage={handleSend}
+              messages={messages}
+              commands={[
+                  { icon: <Sparkles className="w-4 h-4" />, label: "Générer Idées YouTube", description: "Vidéos virales", prefix: "/youtube" },
+                  { icon: <Sparkles className="w-4 h-4" />, label: "Sensibilité Android", description: "Trouve ta sensi Android", prefix: "/sensi android" },
+                  { icon: <Sparkles className="w-4 h-4" />, label: "Sensibilité iPhone", description: "Trouve ta sensi iOS", prefix: "/sensi ios" },
+              ]}
+              headerTitle={null}
+              headerSubtitle={null}
+            />
           </div>
         </div>
       </div>
