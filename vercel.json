@@ -1,6 +1,7 @@
 {
   "framework": null,
-  "buildCommand": "cd apps/web && npm install && npm run build",
+  "installCommand": "npm install --include=optional",
+  "buildCommand": "cd apps/web && npm run build",
   "outputDirectory": "apps/web/dist",
   "env": {
     "NODE_ENV": "production"
