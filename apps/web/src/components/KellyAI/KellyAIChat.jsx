@@ -18,12 +18,14 @@ import { apiClient } from '../../lib/api';
 import { AnimatedAIChat } from '../ui/animated-ai-chat';
 
 const sidebarVariants = {
-  open: {
-    width: "15rem",
-  },
-  closed: {
-    width: "3.5rem",
-  },
+  open: (isDesktop) => ({
+    width: isDesktop ? "20rem" : "100%",
+    height: isDesktop ? "auto" : "auto",
+  }),
+  closed: (isDesktop) => ({
+    width: isDesktop ? "3.5rem" : "100%",
+    height: isDesktop ? "auto" : "3.2rem",
+  }),
 };
 
 const contentVariants = {
@@ -31,13 +33,23 @@ const contentVariants = {
   closed: { opacity: 0, display: "none", filter: "blur(10px)" },
 };
 
-
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(true);
+  useEffect(() => {
+    const handleResize = () => setIsDesktop(window.innerWidth >= 1024);
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+  return isDesktop;
+}
 
 const GAME_STYLES = ['🎯 Headshot', '⚡ Rush', '⚖️ Balanced', '🔫 Sniper'];
 const PLAYER_LEVELS = ['🌱 Débutant', '📈 Intermédiaire', '🏆 Avancé', '👑 Compétitif'];
 
 export default function KellyAIChat() {
   const navigate = useNavigate();
+  const isDesktop = useIsDesktop();
   const [platform, setPlatform] = useState(null);
   const [game, setGame] = useState(null);
   const [style, setStyle] = useState('⚖️ Balanced');
@@ -184,6 +196,7 @@ export default function KellyAIChat() {
             initial={showConfig ? "open" : "closed"}
             animate={showConfig ? "open" : "closed"}
             variants={sidebarVariants}
+            custom={isDesktop}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             onMouseEnter={() => window.innerWidth > 1024 && setShowConfig(true)}
             onMouseLeave={() => window.innerWidth > 1024 && setShowConfig(false)}
