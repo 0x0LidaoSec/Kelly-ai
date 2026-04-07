@@ -24,10 +24,10 @@ router.post('/', async (req, res) => {
 
 	// Construire le contexte utilisateur
 	const userContext = `
-Platform: ${platform}
-Game: ${game}
-Style: ${style || 'Non spécifié'}
-Level: ${level || 'Non spécifié'}
+Plateforme: ${platform}
+Jeu: ${game}
+Style de jeu: ${style || 'Non spécifié'}
+Niveau du joueur: ${level || 'Non spécifié'}
 Mode: ${aimode === 'youtube' ? 'Création Vidéo YouTube' : 'Assistant Gaming'}
 
 Question: ${message.trim()}
