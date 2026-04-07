@@ -27,12 +27,6 @@ const EXTRACTION_REGEX = {
 	description: /<meta\s+name=["']description["']\s+content=["'](.*?)["']/i
 };
 
-function cleanContent(content) {
-	return content
-		.replace(CLEAN_CONTENT_REGEX.comments, '')
-		.replace(CLEAN_CONTENT_REGEX.templateLiterals, '""')
-		.replace(CLEAN_CONTENT_REGEX.strings, '""');
-}
 
 function cleanText(text) {
 	if (!text) return text;
@@ -86,9 +80,7 @@ function findReactFiles(dir) {
 }
 
 function extractHelmetData(content, filePath, routes) {
-	const cleanedContent = cleanContent(content);
-
-	if (!EXTRACTION_REGEX.helmetTest.test(cleanedContent)) {
+	if (!EXTRACTION_REGEX.helmetTest.test(content)) {
 		return null;
 	}
 
