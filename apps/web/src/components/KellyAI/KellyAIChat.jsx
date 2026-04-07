@@ -376,9 +376,9 @@ export default function KellyAIChat() {
                     <div className="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-secondary/20">
                         <Sparkles className="w-8 h-8 text-secondary" />
                     </div>
-                    <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-3 tracking-tight">How can I help you?</h1>
+                    <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-3 tracking-tight">Comment puis-je t'aider?</h1>
                     <p className="text-muted-foreground max-w-md mx-auto text-sm md:text-base leading-relaxed">
-                      Ask me questions about your gaming settings, request analysis of your clips, or generate a script for your next YouTube video.
+                      Pose-moi des questions sur tes parametres gaming, demande-moi d'analyser tes extraits, ou genere un script pour ta prochaine video YouTube.
                     </p>
                   </div>
                 ) : null
