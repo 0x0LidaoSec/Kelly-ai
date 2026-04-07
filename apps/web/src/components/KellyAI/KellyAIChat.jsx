@@ -187,7 +187,7 @@ export default function KellyAIChat() {
         {aimode === 'youtube' && game && (
           <Button
             onClick={async () => {
-              setInput(`Donne-moi 3 idées de videos YouTube virales pour ${game}, puis écris un script complet.`);
+              setInput(`Give me 3 viral YouTube video ideas for ${game} and write a complete script.`);
               if(window.innerWidth < 1024) setSidebarOpen(false);
             }}
             className="w-full bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white rounded-xl mt-4"
@@ -207,7 +207,7 @@ export default function KellyAIChat() {
             className="w-full bg-muted/30 border-border hover:bg-muted rounded-xl mt-4 text-sm font-medium"
             variant="outline"
           >
-            🗑️ Effacer historique
+            🗑️ Clear History
           </Button>
         )}
       </div>
