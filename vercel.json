@@ -1,0 +1,36 @@
+{
+  "framework": null,
+  "builds": [
+    {
+      "src": "apps/web/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist",
+        "buildCommand": "cd apps/web && npm run build"
+      }
+    },
+    {
+      "src": "apps/api/src/main.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "env": {
+    "NODE_OPTIONS": "--max-old-space-size=3072"
+  },
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/apps/api/src/main.js"
+    },
+    {
+      "src": "/(assets/.*|\\.well-known/.*|.*\\.(?:js|css|json|svg|png|jpg|ico|txt|xml|woff2?))$",
+      "dest": "/apps/web/dist/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/apps/web/dist/index.html"
+    }
+  ],
+  "installCommand": "rm -rf node_modules apps/web/node_modules apps/api/node_modules && npm install"
+}
+
