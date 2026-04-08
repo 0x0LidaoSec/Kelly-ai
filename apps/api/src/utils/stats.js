@@ -6,9 +6,26 @@ let client = null;
 
 const getRedisClient = async () => {
     if (!client) {
-        client = createClient({ url: process.env.REDIS_URL });
-        client.on('error', err => console.error('Redis Client Error', err));
-        await client.connect();
+        // Enlève les guillemets superflus si présents
+        const rawUrl = process.env.REDIS_URL || '';
+        const url = rawUrl.replace(/^["']|["']$/g, '');
+
+        client = createClient({ url });
+        
+        client.on('error', err => {
+            console.error('Redis Client Error', err);
+            // Empêcher l'API de crasher complètement si Redis ne répond pas
+            client = null; 
+        });
+
+        // timeout de sécurité
+        try {
+            await client.connect();
+            console.log('✅ Connecté à Redis (Stats)');
+        } catch (error) {
+            console.error('❌ Impossible de se connecter à Redis:', error.message);
+            client = null;
+        }
     }
     return client;
 };
@@ -20,6 +37,8 @@ const getRedisClient = async () => {
 const loadStats = async () => {
     try {
         const redisClient = await getRedisClient();
+        if (!redisClient) return {}; // Repli si Redis est down
+        
         const allStats = await redisClient.hGetAll('kelly_stats');
         
         const parsedStats = {};
@@ -28,7 +47,7 @@ const loadStats = async () => {
         }
         return parsedStats;
     } catch (e) {
-        console.error("Could not load stats from Redis", e);
+        console.error("Could not load stats from Redis", e.message);
         return {};
     }
 };
@@ -36,9 +55,11 @@ const loadStats = async () => {
 const saveDayStats = async (date, data) => {
     try {
         const redisClient = await getRedisClient();
+        if (!redisClient) return; // Repli si Redis est down
+        
         await redisClient.hSet('kelly_stats', date, JSON.stringify(data));
     } catch (e) {
-        console.error("Could not save stats to Redis", e);
+        console.error("Could not save stats to Redis", e.message);
     }
 };
 
