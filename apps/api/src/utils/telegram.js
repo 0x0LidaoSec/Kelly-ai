@@ -32,13 +32,13 @@ if (token) {
     });
 
     // Handle Inline Button Callbacks
-    bot.on('callback_query', (callbackQuery) => {
+    bot.on('callback_query', async (callbackQuery) => {
         const message = callbackQuery.message;
         const data = callbackQuery.data; // e.g., 'stats_1'
 
         if (data.startsWith('stats_')) {
             const days = parseInt(data.replace('stats_', ''));
-            const text = getStatsSummary(days);
+            const text = await getStatsSummary(days);
 
             bot.sendMessage(message.chat.id, text, { parse_mode: 'Markdown' });
         }

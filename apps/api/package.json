@@ -16,7 +16,8 @@
 		"helmet": "^8.0.0",
 		"morgan": "^1.10.0",
 		"node-telegram-bot-api": "^0.67.0",
-		"openai": "^4.52.0"
+		"openai": "^4.52.0",
+		"redis": "^5.11.0"
 	},
 	"devDependencies": {
 		"@eslint/js": "^8.57.0",

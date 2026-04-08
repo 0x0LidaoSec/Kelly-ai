@@ -1,35 +1,44 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { createClient } from 'redis';
+import dotenv from 'dotenv';
+dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const STATS_FILE = path.join(__dirname, '..', '..', 'stats.json');
+let client = null;
 
-// Ensure stats file exists
-if (!fs.existsSync(STATS_FILE)) {
-    fs.writeFileSync(STATS_FILE, JSON.stringify({}, null, 2));
-}
+const getRedisClient = async () => {
+    if (!client) {
+        client = createClient({ url: process.env.REDIS_URL });
+        client.on('error', err => console.error('Redis Client Error', err));
+        await client.connect();
+    }
+    return client;
+};
 
-// Stats Structure:
-// {
-//    "YYYY-MM-DD": { visits: 10, chats: 5 }
-// }
+// Stats Structure in Redis:
+// Hash Key: 'kelly_stats'
+// Fields: YYYY-MM-DD -> JSON string: { visits: 10, chats: 5 }
 
-export const loadStats = () => {
+const loadStats = async () => {
     try {
-        const data = fs.readFileSync(STATS_FILE, 'utf8');
-        return JSON.parse(data);
-    } catch {
+        const redisClient = await getRedisClient();
+        const allStats = await redisClient.hGetAll('kelly_stats');
+        
+        const parsedStats = {};
+        for (const [date, data] of Object.entries(allStats)) {
+            parsedStats[date] = JSON.parse(data);
+        }
+        return parsedStats;
+    } catch (e) {
+        console.error("Could not load stats from Redis", e);
         return {};
     }
 };
 
-export const saveStats = (stats) => {
+const saveDayStats = async (date, data) => {
     try {
-        fs.writeFileSync(STATS_FILE, JSON.stringify(stats, null, 2));
+        const redisClient = await getRedisClient();
+        await redisClient.hSet('kelly_stats', date, JSON.stringify(data));
     } catch (e) {
-        console.error("Could not save stats", e);
+        console.error("Could not save stats to Redis", e);
     }
 };
 
@@ -37,24 +46,24 @@ const getToday = () => {
     return new Date().toISOString().split('T')[0];
 };
 
-export const recordVisit = () => {
-    const stats = loadStats();
+export const recordVisit = async () => {
     const today = getToday();
+    const stats = await loadStats();
     if (!stats[today]) stats[today] = { visits: 0, chats: 0 };
     stats[today].visits += 1;
-    saveStats(stats);
+    await saveDayStats(today, stats[today]);
 };
 
-export const recordChat = () => {
-    const stats = loadStats();
+export const recordChat = async () => {
     const today = getToday();
+    const stats = await loadStats();
     if (!stats[today]) stats[today] = { visits: 0, chats: 0 };
     stats[today].chats += 1;
-    saveStats(stats);
+    await saveDayStats(today, stats[today]);
 };
 
-export const getStatsSummary = (days = 7) => {
-    const stats = loadStats();
+export const getStatsSummary = async (days = 7) => {
+    const stats = await loadStats();
     const dates = Object.keys(stats).sort().reverse().slice(0, days);
     
     let totalVisits = 0;
@@ -75,3 +84,4 @@ export const getStatsSummary = (days = 7) => {
     summaryText += `\n*TOTAL (${dates.length} jours) :*\n👁️ ${totalVisits} Visites\n💬 ${totalChats} Questions posées`;
     return summaryText;
 };
+
