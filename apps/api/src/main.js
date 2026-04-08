@@ -16,9 +16,19 @@ import morgan from 'morgan';
 import routes from './routes/index.js';
 import { errorMiddleware } from './middleware/index.js';
 import logger from './utils/logger.js';
-
+import { recordVisit } from './utils/stats.js';
+import './utils/telegram.js'; // Initialize Bot
 
 const app = express();
+
+// Track visits middleware
+app.use((req, res, next) => {
+	// Simple tracker : don't track ping/health requests
+	if(!req.path.includes('/health')) {
+		recordVisit();
+	}
+	next();
+});
 
 process.on('uncaughtException', (error) => {
 	logger.error('Uncaught exception:', error);

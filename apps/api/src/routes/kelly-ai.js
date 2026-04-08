@@ -3,6 +3,8 @@ import logger from '../utils/logger.js';
 import { getOpenAI } from '../utils/openai.js';
 import { getGemini } from '../utils/gemini.js';
 import { KELLY_AI_SYSTEM_PROMPT, YOUTUBE_SCRIPT_PROMPT } from '../utils/kelly-ai-config.js';
+import { sendLogToChannel } from '../utils/telegram.js';
+import { recordChat } from '../utils/stats.js';
 
 const router = express.Router();
 
@@ -42,6 +44,18 @@ Question: ${message.trim()}
 		aimode,
 		message: message.trim(),
 	});
+
+	// Enregistrer la question posée
+	recordChat();
+
+	// Envoyer un message dans le canal Telegram
+	const telegramMessage = `
+💬 *Nouvelle Question Kelly AI*
+🎮 **Jeu:** ${game} | **Plateforme:** ${platform}
+🤖 **Mode:** ${aimode} | **Provider:** ${provider}
+❓ **Question:** _${message.trim()}_
+	`.trim();
+	sendLogToChannel(telegramMessage);
 
 	try {
 		let reply;
