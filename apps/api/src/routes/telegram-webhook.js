@@ -7,7 +7,9 @@ import logger from '../utils/logger.js';
 const router = Router();
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
+const webhookUrl = process.env.TELEGRAM_WEBHOOK_URL;
 let bot = null;
+let webhookConfigured = false;
 
 const getBot = () => {
     if (!bot && token) {
@@ -16,14 +18,31 @@ const getBot = () => {
     return bot;
 };
 
+const ensureWebhookConfigured = async () => {
+    if (webhookConfigured || !bot) return;
+    
+    try {
+        if (webhookUrl) {
+            await bot.setWebHook(webhookUrl);
+            webhookConfigured = true;
+            logger.info(`✅ Webhook configured automatically: ${webhookUrl}`);
+        }
+    } catch (error) {
+        logger.error('Failed to configure webhook automatically:', error.message);
+    }
+};
+
 // Route pour recevoir les mises à jour Telegram
 router.post('/', async (req, res) => {
     const telegramBot = getBot();
     
     if (!telegramBot) {
         logger.warn('Telegram bot not configured');
-        return res.status(200).json({ ok: true }); // Telegram expects 200 even if not configured
+        return res.status(200).json({ ok: true });
     }
+
+    // Ensure webhook is configured on first request
+    await ensureWebhookConfigured();
 
     try {
         const update = req.body;
