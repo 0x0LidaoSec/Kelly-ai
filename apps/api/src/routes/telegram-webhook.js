@@ -103,8 +103,8 @@ router.post('/', async (req, res) => {
     }
 });
 
-// Route pour configurer le webhook manuellement
-router.post('/setup', async (req, res) => {
+// Route pour configurer le webhook manuellement (GET pour faciliter le test)
+router.get('/setup', async (req, res) => {
     if (!token || !webhookUrl) {
         return res.status(400).json({
             error: 'Missing TELEGRAM_BOT_TOKEN or TELEGRAM_WEBHOOK_URL'

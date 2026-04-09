@@ -21,11 +21,18 @@ import './utils/telegram.js'; // Initialize Bot
 
 const app = express();
 
-// Track visits middleware
+// Track ONLY website visits (exclude telegram webhooks, health checks, and internal API calls)
 app.use((req, res, next) => {
-	// Simple tracker : don't track ping/health requests
-	if(!req.path.includes('/health')) {
-		recordVisit();
+	// Only track visits from actual user page loads on the website
+	// Exclude: health checks, telegram webhooks, internal API routes
+	const shouldTrack = 
+		req.method === 'GET' && 
+		!req.path.includes('/health') && 
+		!req.path.includes('/telegram') &&
+		!req.path.includes('/chat');
+		
+	if (shouldTrack) {
+		recordVisit().catch(err => console.error('Error recording visit:', err));
 	}
 	next();
 });
