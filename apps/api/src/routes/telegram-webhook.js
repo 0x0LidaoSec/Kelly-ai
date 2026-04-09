@@ -103,4 +103,60 @@ router.post('/', async (req, res) => {
     }
 });
 
+// Route pour configurer le webhook manuellement
+router.post('/setup', async (req, res) => {
+    if (!token || !webhookUrl) {
+        return res.status(400).json({
+            error: 'Missing TELEGRAM_BOT_TOKEN or TELEGRAM_WEBHOOK_URL'
+        });
+    }
+
+    try {
+        const telegramBot = getBot();
+        
+        // Nettoyer les anciens webhooks d'abord
+        await telegramBot.deleteWebHook();
+        logger.info('Old webhook deleted');
+
+        // Configurer le nouveau webhook
+        await telegramBot.setWebHook(webhookUrl);
+        webhookConfigured = true;
+        logger.info(`✅ Webhook configuré: ${webhookUrl}`);
+
+        res.json({
+            ok: true,
+            message: `Webhook configuré avec succès: ${webhookUrl}`
+        });
+    } catch (error) {
+        logger.error('Webhook setup error:', error.message);
+        res.status(500).json({
+            ok: false,
+            error: error.message
+        });
+    }
+});
+
+// Route pour vérifier l'état du webhook
+router.get('/status', async (req, res) => {
+    if (!token) {
+        return res.status(400).json({ error: 'Missing TELEGRAM_BOT_TOKEN' });
+    }
+
+    try {
+        const telegramBot = getBot();
+        const webhookInfo = await telegramBot.getWebHookInfo();
+        
+        res.json({
+            ok: true,
+            webhook: webhookInfo
+        });
+    } catch (error) {
+        logger.error('Webhook status error:', error.message);
+        res.status(500).json({
+            ok: false,
+            error: error.message
+        });
+    }
+});
+
 export default router;
