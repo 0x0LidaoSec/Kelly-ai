@@ -3,31 +3,32 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 let client = null;
+let connectionAttempts = 0;
+const MAX_RETRIES = 3;
 
 const getRedisClient = async () => {
-    if (!client) {
-        // Enlève les guillemets superflus si présents
-        const rawUrl = process.env.REDIS_URL || '';
-        const url = rawUrl.replace(/^["']|["']$/g, '');
+    const rawUrl = process.env.REDIS_URL || '';
+    const url = rawUrl.replace(/^["']|["']$/g, '');
 
-        client = createClient({ url });
+    if (!url) {
+        console.error('❌ REDIS_URL not configured');
+        return null;
+    }
+
+    // Create a fresh connection for each call (better for Serverless)
+    try {
+        const newClient = createClient({ url, socket: { connectTimeout: 5000 } });
         
-        client.on('error', err => {
-            console.error('Redis Client Error', err);
-            // Empêcher l'API de crasher complètement si Redis ne répond pas
-            client = null; 
+        newClient.on('error', err => {
+            console.error('Redis error:', err.message);
         });
 
-        // timeout de sécurité
-        try {
-            await client.connect();
-            console.log('✅ Connecté à Redis (Stats)');
-        } catch (error) {
-            console.error('❌ Impossible de se connecter à Redis:', error.message);
-            client = null;
-        }
+        await newClient.connect();
+        return newClient;
+    } catch (error) {
+        console.error('❌ Redis connection failed:', error.message);
+        return null;
     }
-    return client;
 };
 
 // Stats Structure in Redis:
@@ -35,10 +36,10 @@ const getRedisClient = async () => {
 // Fields: YYYY-MM-DD -> JSON string: { visits: 10, chats: 5 }
 
 const loadStats = async () => {
+    const redisClient = await getRedisClient();
+    if (!redisClient) return {};
+    
     try {
-        const redisClient = await getRedisClient();
-        if (!redisClient) return {}; // Repli si Redis est down
-        
         const allStats = await redisClient.hGetAll('kelly_stats');
         
         const parsedStats = {};
@@ -49,17 +50,29 @@ const loadStats = async () => {
     } catch (e) {
         console.error("Could not load stats from Redis", e.message);
         return {};
+    } finally {
+        try {
+            await redisClient.disconnect();
+        } catch (err) {
+            // Silently close
+        }
     }
 };
 
 const saveDayStats = async (date, data) => {
+    const redisClient = await getRedisClient();
+    if (!redisClient) return;
+    
     try {
-        const redisClient = await getRedisClient();
-        if (!redisClient) return; // Repli si Redis est down
-        
         await redisClient.hSet('kelly_stats', date, JSON.stringify(data));
     } catch (e) {
         console.error("Could not save stats to Redis", e.message);
+    } finally {
+        try {
+            await redisClient.disconnect();
+        } catch (err) {
+            // Silently close
+        }
     }
 };
 

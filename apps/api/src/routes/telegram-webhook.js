@@ -2,27 +2,42 @@ import { Router } from 'express';
 import TelegramBot from 'node-telegram-bot-api';
 import { getStatsSummary, recordChat } from '../utils/stats.js';
 import { sendLogToChannel } from '../utils/telegram.js';
+import logger from '../utils/logger.js';
 
 const router = Router();
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
-const bot = token ? new TelegramBot(token) : null;
+let bot = null;
+
+const getBot = () => {
+    if (!bot && token) {
+        bot = new TelegramBot(token);
+    }
+    return bot;
+};
 
 // Route pour recevoir les mises à jour Telegram
 router.post('/', async (req, res) => {
-    if (!bot) {
-        return res.status(400).json({ error: 'Telegram not configured' });
+    const telegramBot = getBot();
+    
+    if (!telegramBot) {
+        logger.warn('Telegram bot not configured');
+        return res.status(200).json({ ok: true }); // Telegram expects 200 even if not configured
     }
 
     try {
         const update = req.body;
+        logger.info('Telegram webhook received update:', { update_id: update.update_id });
 
         // Gère les commandes texte
         if (update.message) {
             const msg = update.message;
             const chatId = msg.chat.id;
+            const text = msg.text || '';
 
-            if (msg.text === '/start' || msg.text === '/start@Kellyytaibot') {
+            if (text.startsWith('/start')) {
+                logger.info('Received /start command from chat:', chatId);
+                
                 const opts = {
                     reply_markup: {
                         inline_keyboard: [
@@ -33,7 +48,7 @@ router.post('/', async (req, res) => {
                     }
                 };
 
-                await bot.sendMessage(
+                await telegramBot.sendMessage(
                     chatId,
                     "👋 Bonjour Boss ! C'est Kelly AI Bot.\nQue veux-tu consulter aujourd'hui ?",
                     opts
@@ -41,26 +56,30 @@ router.post('/', async (req, res) => {
             }
         }
 
-        // Gère les clics sur les boutons
+        // Gère les clics sur les boutons (callback queries)
         if (update.callback_query) {
             const callbackQuery = update.callback_query;
             const chatId = callbackQuery.message.chat.id;
             const data = callbackQuery.data; // 'stats_1', 'stats_7', etc.
+            const callbackId = callbackQuery.id;
+
+            logger.info('Received callback query:', { data, chatId });
 
             if (data.startsWith('stats_')) {
                 const days = parseInt(data.replace('stats_', ''));
                 const text = await getStatsSummary(days);
 
-                await bot.sendMessage(chatId, text, { parse_mode: 'Markdown' });
+                await telegramBot.sendMessage(chatId, text, { parse_mode: 'Markdown' });
+                logger.info('Sent stats to user');
             }
 
             // Répond au callback pour supprimer le loader
-            await bot.answerCallbackQuery(callbackQuery.id);
+            await telegramBot.answerCallbackQuery(callbackId);
         }
 
         res.status(200).json({ ok: true });
     } catch (error) {
-        console.error('Webhook error:', error.message);
+        logger.error('Webhook error:', error.message);
         res.status(200).json({ ok: true }); // Toujours répondre 200 à Telegram
     }
 });
