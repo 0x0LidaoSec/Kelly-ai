@@ -295,8 +295,15 @@ export default function KellyAIChat() {
 
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col h-full relative min-w-0 bg-background/50">
-        {/* Header - Mobile & Desktop Toggle */}
-        <header className="h-14 flex items-center px-4 shrink-0 sticky top-0 bg-transparent z-10 w-full justify-between mt-2 border-b border-border/10 pb-2">
+        {/* Header - Fixed at Top */}
+        <header className="fixed top-0 left-0 right-0 h-14 flex items-center px-4 shrink-0 bg-background/95 backdrop-blur-sm z-40 w-full justify-between border-b border-border/10 lg:left-auto" style={{marginLeft: isDesktopCollapsed ? '72px' : 'calc(260px)'}}>
+          <style>{`
+            @media (max-width: 1024px) {
+              header {
+                margin-left: 0 !important;
+              }
+            }
+          `}</style>
           
           {/* Left Side: Toggles + Logo */}
           <div className="flex items-center gap-3">
@@ -345,12 +352,12 @@ export default function KellyAIChat() {
           </div>
         </header>
 
-        {/* Mobile Hint Banner */}
+        {/* Mobile Hint Banner - Fixed below header */}
         {messages.length === 0 && (
           <motion.div 
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="lg:hidden bg-secondary/10 border-b border-secondary/20 px-4 py-3 text-center sticky top-0 z-10"
+            className="lg:hidden fixed top-14 left-0 right-0 bg-secondary/10 border-b border-secondary/20 px-4 py-3 text-center z-40"
           >
             <div className="text-xs font-medium text-secondary flex items-center justify-center gap-2">
               <span className="animate-pulse text-sm">👆</span>
@@ -359,8 +366,8 @@ export default function KellyAIChat() {
           </motion.div>
         )}
 
-        {/* Chat Area */}
-        <div className="flex-1 w-full overflow-hidden flex flex-col relative h-full">
+        {/* Chat Area - with top and bottom padding for fixed header/input */}
+        <div className="flex-1 w-full flex flex-col relative h-full pt-14 lg:pt-14" style={{paddingBottom: '120px', paddingTop: messages.length === 0 ? '112px' : '56px'}}>
            <AnimatedAIChat 
               value={input}
               setValue={setInput}
@@ -373,6 +380,7 @@ export default function KellyAIChat() {
                   { icon: <Sparkles className="w-4 h-4" />, label: "SensibilitÃ© iPhone", description: "Trouve ta sensi iOS", prefix: "/sensi ios" },
               ]}
               headerTitle={null}
+              isFixedInput={true}
               headerSubtitle={
                 messages.length === 0 ? (
                   <div className="mt-8 flex flex-col items-center justify-center text-center px-4 h-full w-full">

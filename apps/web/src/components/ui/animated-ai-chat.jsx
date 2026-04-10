@@ -123,7 +123,8 @@ export function AnimatedAIChat({
     commands = [], 
     placeholder = "Pose-moi toutes sortes de questions sur le gaming...",
     headerTitle = "Kelly AI",
-    headerSubtitle = "Ton coach gaming professionnel | Sensibilite optimale en quelques secondes"
+    headerSubtitle = "Ton coach gaming professionnel | Sensibilite optimale en quelques secondes",
+    isFixedInput = false
 }) {
     const [activeSuggestion, setActiveSuggestion] = useState(-1);
     const [showCommandPalette, setShowCommandPalette] = useState(false);
@@ -236,7 +237,7 @@ export function AnimatedAIChat({
                 <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full mix-blend-normal filter blur-[128px] animate-pulse delay-700" />
             </div>
 
-            <div className="w-full h-full flex flex-col relative z-10 px-2 lg:px-4 space-y-2">
+            <div className={cn("w-full h-full flex flex-col relative z-10 px-2 lg:px-4 space-y-2", isFixedInput && "pb-36")}>
                 {/* Messages Area */}
                 <div className="flex-1 overflow-y-auto space-y-4 pt-2 pb-2 pr-2 custom-scrollbar flex flex-col">
                     <AnimatePresence>
@@ -292,7 +293,10 @@ export function AnimatedAIChat({
 
                 {/* Input Area */}
                 <motion.div 
-                    className="relative backdrop-blur-2xl bg-white/[0.02] rounded-2xl border border-white/[0.05] shadow-2xl shrink-0 mt-auto mx-1 lg:mx-0 mb-2"
+                    className={cn(
+                        "relative backdrop-blur-2xl bg-white/[0.02] rounded-2xl border border-white/[0.05] shadow-2xl shrink-0 mt-auto mx-1 lg:mx-0 mb-2",
+                        isFixedInput && "fixed bottom-0 left-0 right-0 mx-0 mb-0 rounded-none border-t border-b-0 z-40"
+                    )}
                     initial={{ scale: 0.98 }}
                     animate={{ scale: 1 }}
                     transition={{ delay: 0.1 }}
