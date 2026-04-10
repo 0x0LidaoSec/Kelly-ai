@@ -416,10 +416,10 @@ export function AnimatedAIChat({
                 </motion.div>
             </div>
 
-            {/* Glowing background following cursor */}
+            {/* Glowing background following cursor - stays behind everything */}
             {inputFocused && (
                 <motion.div 
-                    className="fixed w-[30rem] h-[30rem] md:w-[50rem] md:h-[50rem] rounded-full pointer-events-none z-0 opacity-[0.03] bg-gradient-to-r from-red-500 via-secondary to-pink-600 blur-[96px]"
+                    className="fixed w-[30rem] h-[30rem] md:w-[50rem] md:h-[50rem] rounded-full pointer-events-none -z-50 opacity-[0.015] bg-gradient-to-r from-red-500 via-secondary to-pink-600 blur-[96px]"
                     animate={{
                         x: mousePosition.x - (window.innerWidth < 768 ? 240 : 400),
                         y: mousePosition.y - (window.innerWidth < 768 ? 240 : 400),
