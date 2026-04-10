@@ -367,7 +367,7 @@ export default function KellyAIChat() {
         )}
 
         {/* Chat Area - with top and bottom padding for fixed header/input */}
-        <div className="flex-1 w-full flex flex-col relative h-full pt-14 lg:pt-14" style={{paddingBottom: '120px', paddingTop: messages.length === 0 ? '112px' : '56px'}}>
+        <div className="flex-1 w-full flex flex-col relative h-full overflow-hidden" style={{paddingTop: messages.length === 0 ? '112px' : '56px', paddingBottom: '100px'}}>
            <AnimatedAIChat 
               value={input}
               setValue={setInput}

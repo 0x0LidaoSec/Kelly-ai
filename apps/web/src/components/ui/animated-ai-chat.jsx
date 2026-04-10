@@ -237,9 +237,9 @@ export function AnimatedAIChat({
                 <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full mix-blend-normal filter blur-[128px] animate-pulse delay-700" />
             </div>
 
-            <div className={cn("w-full h-full flex flex-col relative z-10 px-2 lg:px-4 space-y-2", isFixedInput && "pb-36")}>
+            <div className={cn("w-full h-full flex flex-col relative z-10 px-2 lg:px-4 space-y-2", isFixedInput && "pb-0")}>
                 {/* Messages Area */}
-                <div className="flex-1 overflow-y-auto space-y-4 pt-2 pb-2 pr-2 custom-scrollbar flex flex-col">
+                <div className="flex-1 overflow-y-auto space-y-4 pt-2 pb-4 pr-2 custom-scrollbar flex flex-col">
                     <AnimatePresence>
                         {messages.length === 0 ? (
                             <motion.div
@@ -295,7 +295,7 @@ export function AnimatedAIChat({
                 <motion.div 
                     className={cn(
                         "relative backdrop-blur-2xl bg-white/[0.02] rounded-2xl border border-white/[0.05] shadow-2xl shrink-0 mt-auto mx-1 lg:mx-0 mb-2",
-                        isFixedInput && "fixed bottom-0 left-0 right-0 mx-0 mb-0 rounded-none border-t border-b-0 z-40"
+                        isFixedInput && "fixed bottom-0 left-0 right-0 w-full mx-0 mb-0 rounded-none border-t border-b-0 z-40 bg-background/95 max-w-full"
                     )}
                     initial={{ scale: 0.98 }}
                     animate={{ scale: 1 }}
