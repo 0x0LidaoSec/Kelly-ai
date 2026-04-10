@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Loader2, Sparkles, ArrowLeft, AlertTriangle, Check, X } from 'lucide-react';
+import { Send, Loader2, Sparkles, ArrowLeft, AlertTriangle, Check, X, Menu } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../ui/button';
 import { Textarea } from '../ui/textarea';
@@ -325,22 +325,11 @@ export default function KellyAIChat() {
             {/* Mobile Toggle */}
             <button 
               onClick={() => setSidebarOpen(true)} 
-              className="lg:hidden flex items-center justify-center w-8 h-8 rounded-full bg-background hover:bg-muted text-muted-foreground hover:text-foreground border border-secondary/20 shadow-sm transition-all duration-300"
+              className="lg:hidden flex items-center justify-center gap-2 px-3 h-8 rounded-full bg-secondary/10 hover:bg-secondary/20 text-secondary hover:text-secondary border border-secondary/40 shadow-md transition-all duration-300 animate-pulse"
+              title="Appuyez pour ouvrir la configuration"
             >
-              <svg 
-                xmlns="http://www.w3.org/2000/svg" 
-                width="16" 
-                height="16" 
-                viewBox="0 0 24 24" 
-                fill="none" 
-                stroke="currentColor" 
-                strokeWidth="2.5" 
-                strokeLinecap="round" 
-                strokeLinejoin="round"
-                className="rotate-180 text-secondary"
-              >
-                <path d="m15 18-6-6 6-6"/>
-              </svg>
+              <Menu className="w-4 h-4" />
+              <span className="text-xs font-bold">Config</span>
             </button>
 
             {/* Logo Kelly AI */}
@@ -355,6 +344,16 @@ export default function KellyAIChat() {
             Ton coach gaming professionnel
           </div>
         </header>
+
+        {/* Mobile Hint Banner */}
+        {!platform && (
+          <div className="lg:hidden bg-secondary/10 border-b border-secondary/20 px-4 py-2 text-center">
+            <div className="text-xs font-medium text-secondary flex items-center justify-center gap-2">
+              <span className="animate-pulse">👆</span>
+              <span>Appuye sur "<strong>Config</strong>" pour sélectionner ton jeu</span>
+            </div>
+          </div>
+        )}
 
         {/* Chat Area */}
         <div className="flex-1 w-full overflow-hidden flex flex-col relative h-full">
