@@ -346,13 +346,17 @@ export default function KellyAIChat() {
         </header>
 
         {/* Mobile Hint Banner */}
-        {!platform && (
-          <div className="lg:hidden bg-secondary/10 border-b border-secondary/20 px-4 py-2 text-center">
+        {messages.length === 0 && (
+          <motion.div 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="lg:hidden bg-secondary/10 border-b border-secondary/20 px-4 py-3 text-center sticky top-0 z-10"
+          >
             <div className="text-xs font-medium text-secondary flex items-center justify-center gap-2">
-              <span className="animate-pulse">👆</span>
-              <span>Appuye sur "<strong>Config</strong>" pour sélectionner ton jeu</span>
+              <span className="animate-pulse text-sm">👆</span>
+              <span>Appuye sur "<strong>Config</strong>" pour sélectionner ton jeu et commencer</span>
             </div>
-          </div>
+          </motion.div>
         )}
 
         {/* Chat Area */}
