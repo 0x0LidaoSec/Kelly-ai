@@ -367,7 +367,7 @@ export default function KellyAIChat() {
         )}
 
         {/* Chat Area - with top and bottom padding for fixed header/input */}
-        <div className="flex-1 w-full flex flex-col relative h-full overflow-hidden" style={{paddingTop: messages.length === 0 ? '112px' : '56px', paddingBottom: '100px'}}>
+        <div className="flex-1 w-full flex flex-col relative h-full overflow-hidden" style={{paddingTop: messages.length === 0 ? '112px' : '56px', paddingBottom: 'calc(env(safe-area-inset-bottom) + 110px)'}}>
            <AnimatedAIChat 
               value={input}
               setValue={setInput}
@@ -381,6 +381,7 @@ export default function KellyAIChat() {
               ]}
               headerTitle={null}
               isFixedInput={true}
+              sidebarWidth={isDesktopCollapsed ? 72 : 260}
               headerSubtitle={
                 messages.length === 0 ? (
                   <div className="mt-8 flex flex-col items-center justify-center text-center px-4 h-full w-full">

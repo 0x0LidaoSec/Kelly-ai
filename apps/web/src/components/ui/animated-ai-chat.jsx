@@ -124,7 +124,8 @@ export function AnimatedAIChat({
     placeholder = "Pose-moi toutes sortes de questions sur le gaming...",
     headerTitle = "Kelly AI",
     headerSubtitle = "Ton coach gaming professionnel | Sensibilite optimale en quelques secondes",
-    isFixedInput = false
+    isFixedInput = false,
+    sidebarWidth = 0
 }) {
     const [activeSuggestion, setActiveSuggestion] = useState(-1);
     const [showCommandPalette, setShowCommandPalette] = useState(false);
@@ -295,8 +296,9 @@ export function AnimatedAIChat({
                 <motion.div 
                     className={cn(
                         "relative backdrop-blur-2xl bg-white/[0.02] rounded-2xl border border-white/[0.05] shadow-2xl shrink-0 mt-auto mx-1 lg:mx-0 mb-2",
-                        isFixedInput && "fixed bottom-0 left-0 right-0 w-full mx-0 mb-0 rounded-none border-t border-b-0 z-40 bg-background/95 max-w-full"
+                        isFixedInput && "fixed bottom-4 left-4 right-4 lg:bottom-4 lg:left-auto lg:right-4 mx-0 mb-0 z-40 bg-background/95 border border-white/10 rounded-xl shadow-2xl max-w-full"
                     )}
+                    style={isFixedInput && window.innerWidth >= 1024 ? {left: `${sidebarWidth + 16}px`} : {}}
                     initial={{ scale: 0.98 }}
                     animate={{ scale: 1 }}
                     transition={{ delay: 0.1 }}
@@ -340,7 +342,7 @@ export function AnimatedAIChat({
                         )}
                     </AnimatePresence>
 
-                    <div className="p-2 sm:p-3 relative z-20">
+                    <div className="p-3 sm:p-4 relative z-20 bg-gradient-to-t from-background/80 to-transparent">
                         <Textarea
                             ref={textareaRef}
                             value={value}
