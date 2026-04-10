@@ -21,15 +21,14 @@ import './utils/telegram.js'; // Initialize Bot
 
 const app = express();
 
-// Track ONLY website visits (exclude telegram webhooks, health checks, and internal API calls)
+// Track website visits
 app.use((req, res, next) => {
-	// Only track visits from actual user page loads on the website
-	// Exclude: health checks, telegram webhooks, internal API routes
+	// Track visits: GET requests to pages + POST requests to chat endpoint
+	// Exclude: health checks, telegram webhooks
 	const shouldTrack = 
-		req.method === 'GET' && 
-		!req.path.includes('/health') && 
-		!req.path.includes('/telegram') &&
-		!req.path.includes('/chat');
+		(!req.path.includes('/health') && 
+		!req.path.includes('/telegram')) &&
+		((req.method === 'GET') || (req.method === 'POST' && req.path.includes('/chat')));
 		
 	if (shouldTrack) {
 		recordVisit().catch(err => console.error('Error recording visit:', err));
