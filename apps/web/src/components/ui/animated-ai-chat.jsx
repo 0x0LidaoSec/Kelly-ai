@@ -296,7 +296,7 @@ export function AnimatedAIChat({
                 <motion.div 
                     className={cn(
                         "relative backdrop-blur-2xl bg-white/[0.02] rounded-2xl border border-white/[0.05] shadow-2xl shrink-0 mt-auto mx-1 lg:mx-0 mb-2",
-                        isFixedInput && "fixed bottom-4 left-4 right-4 lg:bottom-4 lg:left-auto lg:right-4 mx-0 mb-0 z-40 bg-background/95 border border-white/10 rounded-xl shadow-2xl max-w-full"
+                        isFixedInput && "fixed bottom-4 left-2 right-2 lg:bottom-4 lg:left-auto lg:right-4 mx-0 mb-0 z-40 bg-background/95 border border-white/10 rounded-xl shadow-2xl max-w-full"
                     )}
                     style={isFixedInput && window.innerWidth >= 1024 ? {left: `${sidebarWidth + 16}px`} : {}}
                     initial={{ scale: 0.98 }}
@@ -342,7 +342,7 @@ export function AnimatedAIChat({
                         )}
                     </AnimatePresence>
 
-                    <div className="p-3 sm:p-4 relative z-20 bg-gradient-to-t from-background/80 to-transparent">
+                    <div className="p-2 sm:p-3 relative z-20 bg-gradient-to-t from-background/80 to-transparent">
                         <Textarea
                             ref={textareaRef}
                             value={value}
@@ -356,7 +356,7 @@ export function AnimatedAIChat({
                             placeholder={isTyping ? "Kelly réfléchit..." : placeholder}
                             containerClassName="w-full"
                             className={cn(
-                                "w-full pl-3 pr-12 lg:pr-24 py-3 sm:py-4",
+                                "w-full pl-2 pr-10 sm:pl-3 sm:pr-12 lg:pr-24 py-2 sm:py-3",
                                 "resize-none",
                                 "bg-transparent",
                                 "border-none",
